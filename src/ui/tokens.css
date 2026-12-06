@@ -1,0 +1,191 @@
+/* Design tokens, three tiers (DESIGN.md › Tokens). Same names and values as the
+   Figma variables of the LetItSpin file (collections Primitives, Semantic, Component).
+   1. Primitives (--p-*): raw values. Only the semantic tier reads them.
+   2. Semantic: what a value means (ground, ink, body text). Styles may use these.
+   3. Component: one role in one component. Styles use these first. */
+
+:root {
+  /* ---------- 1. Primitives ---------- */
+  /* Darks: near-neutral, a faint cool tint (Figma primitives, 2026-12-06). */
+  --p-blue-black-170: #080809;
+  --p-blue-black-222: #1a1a1c;
+  --p-blue-black-265: #1f2025;
+  --p-blue-black-370: #323236;
+  --p-blue-black-380: #424246;
+  --p-neutral-560: #747474;
+  --p-neutral-660: #929292;
+  --p-neutral-755: #afafaf;
+  --p-neutral-970: #f5f5f5;
+  --p-black-a65: rgb(0 0 0 / 0.65);
+  --p-green-800: #43e066;
+  --p-red-650: #ff3534;
+  --p-red-735: #ff7a73;
+  --p-amber-800: #f7ad44;
+
+  --p-space-2: 2px;
+  --p-space-4: 4px;
+  --p-space-6: 6px;
+  --p-space-8: 8px;
+  --p-space-10: 10px;
+  --p-space-12: 12px;
+  --p-space-14: 14px;
+  --p-space-16: 16px;
+  --p-space-18: 18px;
+  --p-space-20: 20px;
+  --p-space-22: 22px;
+  --p-space-24: 24px;
+  --p-space-28: 28px;
+  --p-space-30: 30px;
+  --p-space-32: 32px;
+  --p-radius-2: 2px;
+  --p-radius-4: 4px;
+  --p-radius-6: 6px;
+  --p-radius-12: 12px;
+  --p-size-36: 36px;
+  --p-size-38: 38px;
+  --p-size-62: 62px;
+
+  --p-font-size-13: 13px;
+  --p-font-size-16: 16px;
+  --p-font-size-18: 18px;
+  --p-font-size-20: 20px;
+  --p-font-size-24: 24px;
+  --p-font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --p-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --p-font-param: "Bebas Neue", "Instrument Sans", ui-sans-serif, sans-serif;
+  --p-radius-full: 999px;
+
+  /* ---------- 2. Semantic ---------- */
+  --ground: var(--p-blue-black-170);
+  --surface: var(--p-blue-black-265);
+  --surface-soft: var(--p-blue-black-222);
+  --surface-press: var(--p-blue-black-380);
+  --ink: var(--p-neutral-970);
+  --ink-soft: var(--p-neutral-755);
+  --ink-dim: var(--p-neutral-660);
+  --rule-strong: var(--p-blue-black-370);
+  --control: var(--p-neutral-560);
+  --backdrop: var(--p-black-a65);
+  --warn: var(--p-amber-800);
+  /* The only two colors that mean something: slow and fast. */
+  --slow: var(--p-green-800);
+  --fast: var(--p-red-650);
+  --fast-text: var(--p-red-735); /* thin figures on dark */
+
+  --space-xs: var(--p-space-4);
+  --space-sm: var(--p-space-8);
+  --space-md: var(--p-space-12);
+  --space-lg: var(--p-space-16);
+  --space-xl: var(--p-space-24);
+  --space-2xl: var(--p-space-32);
+
+  --radius-marker: var(--p-radius-2);
+  --radius-small: var(--p-radius-4);
+  --radius-control: var(--p-radius-6);
+  --radius-dialog: var(--p-radius-12);
+  --radius-pill: var(--p-radius-full);
+
+  --font: var(--p-font-sans);
+  --font-mono: var(--p-font-mono);
+  --font-param: var(--p-font-param); /* Figma font/param: the labels of the enum keys (Enum v2) only */
+  --font-size-caption: var(--p-font-size-13);
+  --font-size-body: var(--p-font-size-16);
+  --font-size-body-small: var(--p-font-size-13); /* Figma LetItSpin/Body-small: the status sentence */
+  --font-size-title: var(--p-font-size-18);
+  --font-size-figure: var(--p-font-size-20);
+  --font-size-display: var(--p-font-size-24);
+
+  /* Text styles (Figma: LetItSpin/…). A style is a size, a weight and a line
+     height; the sans and the mono each have their weights. */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-mono: 200; /* Geist Mono ExtraLight: every figure */
+  --leading-tight: 1.2;  /* titles, labels, single lines */
+  --leading-figure: 1.15;
+  --leading-body: 1.4;
+  --leading-guide: 1.45; /* long reading in the guide */
+  --leading-log: 1.7;    /* the console's lines */
+  --tracking-caps: 0.03em;
+
+  /* ---------- 3. Component ---------- */
+  --page-padding: var(--p-space-28);
+  --bar-bg: var(--surface);
+  --bar-height: var(--p-size-62);
+
+  --button-height: var(--p-size-38);
+  --button-padding-x: var(--p-space-18);
+  --button-border: var(--ink);
+  --button-primary-bg: var(--ink);
+  --button-primary-bg-hover: var(--ink-soft);
+  --button-primary-text: var(--ground);
+  --button-outline-bg: var(--ground);
+  --button-outline-bg-hover: var(--surface-soft);
+  --button-outline-text: var(--ink);
+  --button-disabled: var(--ink-soft);
+
+  --key-text: var(--ink-dim);
+  --key-text-active: var(--ink);
+  --key-bg-active: var(--ground);
+  --key-font: var(--font-param); /* Figma LetItSpin/Caps */
+  --key-font-size: var(--p-font-size-16);
+
+  --control-height: var(--p-size-36);
+  --enum-bg: var(--ground);
+  --enum-border: var(--control);
+  /* Enum v2, 2026-12-06: a recessed pill. Fill from surface-soft (left) to
+     rule-strong (right), a 2px rim from control (left) to rule-strong (74%). */
+  --enum-fill-start: var(--button-outline-bg-hover);
+  --enum-fill-end: var(--rule-strong);
+  --enum-rim-start: var(--enum-border);
+  --enum-rim-end: var(--rule-strong);
+  --enum-rim-width: var(--p-space-2);
+  --enum-inner-shadow: inset 0 0 8px rgb(0 0 0);
+  --enum-option-height: 23px;
+  --enum-text: var(--ink-soft);
+  --enum-bg-selected: var(--surface-press);
+  --enum-text-selected: var(--ink); /* hover and the was marker (Figma enum/text-selected) */
+  /* The chosen option is a primary-button pill (Figma Enum optionv2, Selected=true),
+     its center slightly darker: raw #D4D4D4 in Figma, no variable yet. */
+  --enum-chosen-bg: var(--button-primary-bg);
+  --enum-chosen-center: #d4d4d4;
+  --enum-chosen-text: var(--button-primary-text);
+  --enum-was-inset: var(--p-space-2);
+  --enum-padding: var(--p-space-4);
+  --enum-option-padding-x: var(--p-space-12);
+  --enum-font-size: var(--p-font-size-16);
+  --select-bg: var(--ground);
+  --select-border: var(--control);
+  --select-border-hover: var(--ink);
+
+  --fader-track: var(--control);
+  --param-padding-x: var(--p-space-10);
+  --param-bg-focused: var(--surface-soft);
+  --param-label: var(--ink);
+
+  --tab-text: var(--ink-soft);
+  --tab-text-selected: var(--ink);
+  --tab-underline: var(--ink);
+
+  --guide-bg: var(--surface-soft);
+  --guide-rule: var(--surface);
+  --guide-toggle-bg: var(--surface-soft);
+  --guide-toggle-bg-open: var(--surface);
+
+  --console-bg: var(--ground);
+  --console-border: var(--ink);
+  --console-text: var(--ink-soft);
+
+  --popover-bg: var(--ground);
+  --popover-border: var(--ink);
+  --dialog-bg: var(--ground);
+  --dialog-border: var(--control);
+  --dialog-diagram-bg: var(--surface-soft);
+
+  --status-error-bg: var(--ink);
+  --status-error-text: var(--ground);
+
+  --score-staff: var(--rule-strong);
+  --score-bar: var(--ink);
+}

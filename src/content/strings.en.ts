@@ -24,7 +24,7 @@ export const STR = {
     reception: 'MIDI reception',
     switches: 'Pedals and switches',
   },
-  views: { aria: 'Settings', sound: 'Sound', system: 'System' },
+  views: { aria: 'Views', sound: 'Sound', system: 'System', console: 'MIDI console' },
   connection: {
     label: 'MIDI connection',
     channel: 'Channel the Leslie listens on',
@@ -68,7 +68,7 @@ export const STR = {
     title: 'Waiting for the Leslie',
     body: 'The editor shows nothing until it has read the Leslie’s real settings. Send them from the Leslie:',
     steps: [
-      'Check that the MIDI connection (top bar) uses the output and the input wired to the Leslie.',
+      'Check that the MIDI connection (bottom right) uses the output and the input wired to the Leslie.',
       'On the Leslie, turn FUNCTION to DUMP OUT.',
       'Press VALUE until “dP” blinks. The settings appear here when the blinking stops.',
     ],
@@ -162,7 +162,7 @@ export const STR = {
       },
       {
         title: 'Use at your own risk',
-        text: 'This editor is provided as is, without warranty of any kind. It sends MIDI data to your speaker, and Save to memory overwrites the settings stored in it: keep a copy first (Save dump, in the MIDI connection at the top; a SysEx tool can send it back). To the extent permitted by law, the author is not liable for any malfunction, damage or loss of settings that may follow from its use.',
+        text: 'This editor is provided as is, without warranty of any kind. It sends MIDI data to your speaker, and Save to memory overwrites the settings stored in it: keep a copy first (Save dump, in the MIDI connection at the bottom right; a SysEx tool can send it back). To the extent permitted by law, the author is not liable for any malfunction, damage or loss of settings that may follow from its use.',
       },
     ],
     graph: [
@@ -195,5 +195,7 @@ export const STR = {
     save: 'Save dump (.syx)',
   },
   presetAria: 'Preset',
+  /** Dev build only: the virtual Leslie of the footer. */
+  devSim: { start: 'Simulate a Leslie', stop: 'Stop the simulation', port: 'Virtual Leslie' },
   fallbackPortName: 'MIDI port',
 };

@@ -1,5 +1,6 @@
-// Application shell: one top bar (preset, rotor, connection, save), the status
-// sentence shown above the score, and the collapsible MIDI console.
+// Application shell: the top bar over the work area (presets, rotor), the status
+// sentence of the work head, the MIDI console page and the footer (credits on the
+// left; connection and Save to memory on the right).
 
 import { version } from '../../package.json';
 import { STR } from '../content/i18n';
@@ -23,7 +24,9 @@ export interface Shell {
   header: HTMLElement;
   /** One-sentence state of the values on screen. */
   status: HTMLElement;
-  console: HTMLElement;
+  /** Contents of the MIDI console view: log of every message in and out. */
+  consolePanel: HTMLElement;
+  footer: HTMLElement;
   update(state: AppState): void;
   setPorts(ports: PortInfo[], selected: string | 'sim'): void;
   setInputs(ports: PortInfo[], selected: string | null): void;
@@ -45,6 +48,8 @@ export interface Shell {
 const SIM_VALUE = 'sim';
 const NO_INPUT = 'none';
 const MAX_LOG = 200;
+/** Space between the connection button and its popover (Figma screen 07). */
+const POPOVER_GAP = 18;
 
 export function buildShell(store: Store): Shell {
   // --- Connection panel (ports, channel, dump) ---
@@ -76,10 +81,11 @@ export function buildShell(store: Store): Shell {
   const connectionText = el('span', { class: 'connection-text' });
   const connection = el('button', { type: 'button', class: 'btn btn-outline connection', popovertarget: 'connection-panel', title: STR.connection.label },
     led, connectionText);
-  // The popover lives in the top layer: line its right edge up with the button.
+  // The popover lives in the top layer: it opens above the button, in the
+  // footer, its right edge lined up with it.
   panel.addEventListener('beforetoggle', () => {
     const r = connection.getBoundingClientRect();
-    panel.style.top = `${r.bottom + 8}px`;
+    panel.style.bottom = `${document.documentElement.clientHeight - r.top + POPOVER_GAP}px`;
     panel.style.right = `${document.documentElement.clientWidth - r.right}px`;
   });
 
@@ -113,9 +119,7 @@ export function buildShell(store: Store): Shell {
       el('h1', { class: 'brand', text: STR.appTitle }),
       el('p', { class: 'brand-tag', text: STR.appTagline })),
     lampGroup(STR.presetAria, p1, p2),
-    el('span', { class: 'bar-rule', 'aria-hidden': 'true' }),
-    halfMoon.root,
-    el('div', { class: 'spacer' }), connection, saveMemory, panel);
+    el('div', { class: 'spacer' }), halfMoon.root);
 
   // --- Status sentence ---
   const status = el('p', { class: 'status', role: 'status' });
@@ -143,35 +147,29 @@ export function buildShell(store: Store): Shell {
     status.classList.toggle('is-error', !receiving && problem !== undefined);
   };
 
-  // --- Console ---
-  const chevron = document.createRange().createContextualFragment(
-    `<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`,
-  );
-  const toggle = el('button', { type: 'button', class: 'console-toggle', 'aria-expanded': 'false' });
-  toggle.append(chevron, el('span', { text: STR.console }));
-  const last = el('span', { class: 'console-last', text: STR.consoleEmpty });
-  const log = el('div', { class: 'console-log', role: 'log', 'aria-label': STR.console });
-  const clear = el('button', { type: 'button', class: 'console-toggle console-clear' });
-  clear.append(el('span', { text: STR.consoleClear }));
+  // --- MIDI console (a view of the work area) ---
+  const log = el('div', { class: 'console-log', role: 'log', 'aria-label': STR.console, tabindex: '0' });
+  const empty = el('p', { class: 'console-empty', text: STR.consoleEmpty });
+  const clear = el('button', { type: 'button', class: 'console-clear', text: STR.consoleClear });
   clear.addEventListener('click', () => {
     log.replaceChildren();
-    last.textContent = STR.consoleEmpty;
+    empty.hidden = false;
   });
+  const consolePanel = el('section', { class: 'console-panel', 'aria-label': STR.console },
+    el('div', { class: 'console-panel-head' }, clear), empty, log);
+
+  // --- Footer ---
   const credits = el('p', { class: 'credits' }, el('span', { class: 'version', text: STR.version(version) }), ' ',
     el('a', { class: 'licenses', href: `${import.meta.env.BASE_URL}licenses.txt`, target: '_blank', text: STR.licenses }), ` ${STR.credits} `,
     el('a', { href: 'https://jf.cool', target: '_blank', rel: 'noopener', text: 'jf.cool' }));
-  const consoleRoot = el('div', { class: 'console', 'data-open': 'false' },
-    el('div', { class: 'console-bar' }, toggle, last, el('div', { class: 'spacer' }), clear, credits), log);
-  toggle.addEventListener('click', () => {
-    const open = consoleRoot.dataset['open'] !== 'true';
-    consoleRoot.dataset['open'] = String(open);
-    toggle.setAttribute('aria-expanded', String(open));
-  });
+  const footer = el('footer', { class: 'footer' }, credits,
+    el('div', { class: 'footer-actions' }, connection, saveMemory, panel));
 
   const shell: Shell = {
     header,
     status,
-    console: consoleRoot,
+    consolePanel,
+    footer,
     onPortChange: null,
     onInputChange: null,
     onSpeed: null,
@@ -244,8 +242,7 @@ export function buildShell(store: Store): Shell {
     logMessage(entry) {
       const time = new Date().toLocaleTimeString(undefined, { hour12: false }) +
         '.' + String(Date.now() % 1000).padStart(3, '0');
-      // Notes (no bytes) read better as their text.
-      last.textContent = `${STR.dir[entry.dir]} ${/^[0-9A-F]{2} /.test(entry.hex) ? `${entry.hex}  ${entry.text}` : entry.text}`;
+      empty.hidden = true;
       const line = el('div', { class: `log-${entry.dir}` });
       line.append(el('span', { class: 'time', text: time }), ' ',
         el('span', { class: 'dir', text: STR.dir[entry.dir] }), ' ',

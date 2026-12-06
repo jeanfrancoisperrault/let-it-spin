@@ -1,11 +1,12 @@
 // Entry point: wire the store, Web MIDI, the NRPN queue and the UI shell.
 
+import '@fontsource/bebas-neue/latin-400.css';
 import '@fontsource/geist-mono/latin-200.css';
 import '@fontsource/geist-mono/latin-400.css';
-import '@fontsource/plus-jakarta-sans/latin-400.css';
-import '@fontsource/plus-jakarta-sans/latin-500.css';
-import '@fontsource/plus-jakarta-sans/latin-600.css';
-import '@fontsource/plus-jakarta-sans/latin-700.css';
+import '@fontsource/instrument-sans/latin-400.css';
+import '@fontsource/instrument-sans/latin-500.css';
+import '@fontsource/instrument-sans/latin-600.css';
+import '@fontsource/instrument-sans/latin-700.css';
 import './ui/style.css';
 import './ui/halfmoon.css';
 
@@ -37,7 +38,7 @@ const MODES: SpeedCommand[] = ['slow', 'fast', 'brake'];
 const store = new Store();
 const shell = buildShell(store);
 const explainer = buildExplainer(store);
-const panels = buildPanels(store, shell.status, explainer.toggle);
+const panels = buildPanels(store, shell.status, shell.consolePanel);
 panels.onWiring = () => overlay.show('wiring');
 
 // --- MIDI plumbing -----------------------------------------------------------
@@ -51,6 +52,10 @@ const echo = new EchoFilter();
 let hardwareSink: MidiSink | null = null;
 let selectedPortId: string | 'sim' = 'sim';
 let selectedInputId: string | null = null;
+/** Dev only: the output is the virtual Leslie (src/dev/sim-leslie.ts); no hardware is written. */
+let simulating = false;
+let simSink: MidiSink | null = null;
+const SIM_LESLIE_ID = 'dev-sim-leslie';
 
 // Preferred ports: the MidiSport 2x2 port A (brief), then anything that looks
 // like a Leslie.
@@ -129,7 +134,7 @@ let lastDumpData: Uint8Array | null = null;
 
 function saveBlockedReason(): string | null {
   if (!hardwareSink) return STR.saveMemory.needPort;
-  if (!midi.sysex) return STR.saveMemory.needSysex;
+  if (!midi.sysex && !simulating) return STR.saveMemory.needSysex;
   if (!lastDumpData) return STR.saveMemory.needDump;
   return null;
 }
@@ -215,6 +220,48 @@ if (import.meta.env.DEV) {
   (window as unknown as { __midiIn: (b: number[]) => void }).__midiIn = (b) => onIncoming(Uint8Array.from(b));
 }
 
+// --- Dev only: virtual Leslie --------------------------------------------------
+// A footer button turns the output into a virtual Leslie (echoes like the real
+// one) and loads the recorded dump, so every feature can be tried. The virtual
+// port is also in the output list; picking another port ends the simulation.
+// Never in the published build.
+
+/** Real outputs, plus the virtual Leslie once it exists (dev only). */
+function portsWithSim(ports: PortInfo[]): PortInfo[] {
+  return simSink ? [{ id: SIM_LESLIE_ID, name: STR.devSim.port }, ...ports] : ports;
+}
+
+if (import.meta.env.DEV) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'dev-sim';
+  const label = (): void => {
+    button.textContent = simulating ? STR.devSim.stop : STR.devSim.start;
+    button.setAttribute('aria-pressed', String(simulating));
+  };
+  label();
+  store.subscribe(label);
+  button.addEventListener('click', async () => {
+    const sim = await import('./dev/sim-leslie');
+    if (simulating) {
+      const real = midi.ports().outputs;
+      const pick = pickPort(real);
+      shell.setPorts(portsWithSim(real), pick ? pick.id : 'sim');
+      selectPort(pick ? pick.id : 'sim');
+    } else {
+      simSink ??= sim.simLeslieSink(onIncoming);
+      shell.setPorts(portsWithSim(midi.ports().outputs), SIM_LESLIE_ID);
+      selectPort(SIM_LESLIE_ID);
+      overlay.close();
+      // As if the owner pressed DUMP OUT on the machine.
+      for (const message of await sim.simLeslieDump()) onIncoming(message);
+    }
+    refreshSave();
+    label();
+  });
+  shell.footer.querySelector('.footer-actions')?.before(button);
+}
+
 function selectInput(id: string | null): void {
   selectedInputId = midi.listen(id, onIncoming) ? id : null;
 }
@@ -224,6 +271,12 @@ function selectPort(id: string | 'sim'): void {
   queue.flush();
   shell.setAlert('send', null);
   showMode(null);
+  simulating = id === SIM_LESLIE_ID && simSink !== null;
+  if (simulating) {
+    hardwareSink = simSink;
+    store.setConnection({ kind: 'port', id, name: STR.devSim.port });
+    return;
+  }
   if (id === 'sim') {
     hardwareSink = null;
     store.setConnection({ kind: 'simulator' });
@@ -270,8 +323,13 @@ midi.on((ev) => {
     case 'ready': {
       if (!ev.sysex) shell.logMessage({ dir: 'in', hex: '--', text: STR.sysexDenied });
       shell.setAlert('sysex', ev.sysex ? null : STR.sysexShort);
+      if (simulating) {
+        shell.setPorts(portsWithSim(ev.outputs), SIM_LESLIE_ID);
+        syncInputs(ev.inputs);
+        break;
+      }
       const pick = pickPort(ev.outputs);
-      shell.setPorts(ev.outputs, pick ? pick.id : 'sim');
+      shell.setPorts(portsWithSim(ev.outputs), pick ? pick.id : 'sim');
       if (pick) selectPort(pick.id);
       else store.setConnection({ kind: 'no-port' });
       syncInputs(ev.inputs);
@@ -283,13 +341,17 @@ midi.on((ev) => {
       // There was no port at all (dialog open or dismissed): take the first one offered. Sends nothing.
       if (store.state.connection.kind === 'no-port' && ports.length > 0) {
         const pick = pickPort(ports)!;
-        shell.setPorts(ports, pick.id);
+        shell.setPorts(portsWithSim(ports), pick.id);
         selectPort(pick.id);
         if (overlay.kind === 'no-port') overlay.close();
         break;
       }
+      if (simulating) {
+        shell.setPorts(portsWithSim(ports), SIM_LESLIE_ID);
+        break;
+      }
       const stillThere = selectedPortId !== 'sim' && ports.some((p) => p.id === selectedPortId);
-      shell.setPorts(ports, stillThere ? selectedPortId : 'sim');
+      shell.setPorts(portsWithSim(ports), stillThere ? selectedPortId : 'sim');
       if (!stillThere && selectedPortId !== 'sim') {
         hardwareSink = null;
         selectedPortId = 'sim';
@@ -317,8 +379,8 @@ if (!app) throw new Error('#app mount point missing');
 
 const main = document.createElement('main');
 main.className = 'main';
-main.append(panels.root, explainer.root);
-app.append(shell.header, main, shell.console);
+main.append(shell.header, panels.root, explainer.root);
+app.append(main, shell.footer);
 
 store.subscribe((state) => {
   shell.update(state);

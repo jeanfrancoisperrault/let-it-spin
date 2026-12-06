@@ -15,7 +15,9 @@ Chrome/Edge only. Read `PRODUCT.md` (goals), `DESIGN.md` (visual system), `docs/
   never send before a dump is loaded, always go through the tee sink (echo detection).
 - Anything that depends on how the machine reacts: follow the `leslie-hardware-test` skill. The
   user runs hardware tests in Chrome; the in-app browser has no Web MIDI (use the dev-only
-  `window.__midiIn([...])` hook to inject incoming bytes there).
+  `window.__midiIn([...])` hook to inject incoming bytes there), or the dev-only footer button
+  “Simulate a Leslie”: a virtual output that echoes like the machine and loads the fixture dump;
+  it never reaches hardware and is absent from the published build).
 
 ## When to use which tool
 

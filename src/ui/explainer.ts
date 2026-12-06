@@ -51,8 +51,6 @@ function machineValue(def: ParamDef, value: number): string {
 
 export interface Explainer {
   root: HTMLElement;
-  /** Shows and hides the panel; placed at the top of the work area, against it. */
-  toggle: HTMLElement;
   update(state: AppState): void;
 }
 
@@ -60,16 +58,18 @@ export function buildExplainer(store: Store): Explainer {
   // No live region on the whole panel: hovering across rows would flood
   // screen readers with full rebuild announcements. Only the current value
   // is announced (set per rebuild below).
-  const body = el('div', { class: 'guide-body' });
-  const root = el('aside', { class: 'explainer', id: 'guide', 'aria-label': STR.explainerAria }, body);
+  const body = el('div', { class: 'guide-body', id: 'guide-body' });
 
-  // The usual side panel switch, for the top right of the work area.
-  const toggle = el('button', { type: 'button', class: 'guide-toggle', 'aria-controls': 'guide' });
+  // The usual side panel switch, at the top of the panel itself: closed, the
+  // panel narrows to a column that holds only this button.
+  const toggle = el('button', { type: 'button', class: 'guide-toggle', 'aria-controls': 'guide-body' });
   const arrow = svgEl('path');
   toggle.append(svgEl('svg', { width: '18', height: '16', viewBox: '0 0 18 16', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5' },
     svgEl('rect', { x: '0.75', y: '0.75', width: '16.5', height: '14.5', rx: '2' }),
     svgEl('path', { d: 'M11.75 1v14' }), arrow),
   el('span', { text: STR.guideToggle.label }));
+  const root = el('aside', { class: 'explainer', id: 'guide', 'aria-label': STR.explainerAria },
+    el('div', { class: 'guide-head' }, toggle), body);
 
   // Open at every start: the notices must be seen. Closed for the session only.
   function setOpen(open: boolean): void {
@@ -207,5 +207,5 @@ export function buildExplainer(store: Store): Explainer {
   // Focus left the panel: show the guide it was holding back.
   body.addEventListener('focusout', () => setTimeout(() => update(store.state)));
 
-  return { root, toggle, update };
+  return { root, update };
 }

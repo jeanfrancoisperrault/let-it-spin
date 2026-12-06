@@ -1,5 +1,5 @@
-// Work area: the score, then the settings. Two views (Sound / System) so that
-// the rarely used system settings stay out of the way.
+// Work area: the score, then the settings. Three views (Sound / System / MIDI
+// console) so that the rarely used system settings and the log stay out of the way.
 
 import { EXPLANATIONS, STR } from '../content/i18n';
 import type { SpeedCommand } from '../midi/speed';
@@ -21,10 +21,12 @@ export interface Panels {
   onWiring: (() => void) | null;
 }
 
-type View = 'sound' | 'system';
-const VIEWS: View[] = ['sound', 'system'];
+type View = 'sound' | 'system' | 'console';
+const VIEWS: View[] = ['sound', 'system', 'console'];
 
-export function buildPanels(store: Store, status: HTMLElement, guideToggle: HTMLElement): Panels {
+export function buildPanels(
+  store: Store, status: HTMLElement, consolePanel: HTMLElement,
+): Panels {
   const rows: ParamRow[] = [];
   const add = (id: string, label: string): HTMLElement => {
     const row = buildParamRow(getParam(id), store, label);
@@ -72,7 +74,9 @@ export function buildPanels(store: Store, status: HTMLElement, guideToggle: HTML
     for (const id of g.params) block.append(add(id, EXPLANATIONS[id]?.title ?? id));
     system.append(block);
   }
-  const views: Record<View, HTMLElement> = { sound, system };
+  const midiConsole = el('div', { class: 'view console-view', id: 'view-console', role: 'tabpanel', 'aria-labelledby': 'tab-console' },
+    consolePanel);
+  const views: Record<View, HTMLElement> = { sound, system, console: midiConsole };
 
   let view: View = 'sound';
   const tabs = buildTabs(VIEWS, STR.views, STR.views.aria, (next) => {
@@ -90,7 +94,7 @@ export function buildPanels(store: Store, status: HTMLElement, guideToggle: HTML
   }
 
   const root = el('div', { class: 'work' },
-    el('div', { class: 'work-head' }, tabs.root, status, guideToggle), score.root, waiting, sound, system);
+    el('div', { class: 'work-head' }, tabs.root, status), score.root, waiting, sound, system, midiConsole);
   tabs.select('sound');
 
   const panels: Panels = {

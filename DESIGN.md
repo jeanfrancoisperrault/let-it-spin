@@ -2,39 +2,39 @@
 name: LetItSpin
 description: Blue-black and white editor; green and red code the rotor mode, slow and fast
 colors:
-  ground: "oklch(0.17 0.0155 285)"
-  surface: "oklch(0.265 0.0155 285)"
-  surface-soft: "#1a1a22"
-  surface-press: "oklch(0.38 0.0155 285)"
-  ink: "oklch(0.97 0 0)"
-  ink-soft: "oklch(0.755 0 0)"
-  ink-dim: "oklch(0.66 0 0)"
-  rule-strong: "oklch(0.37 0.0155 285)"
-  control: "oklch(0.56 0 0)"
-  backdrop: "oklch(0 0 0 / 0.65)"
-  slow: "oklch(0.8 0.21 147)"
-  fast: "oklch(0.65 0.235 27)"
-  fast-text: "oklch(0.735 0.165 25)"
-  warn: "oklch(0.8 0.145 72)"
+  ground: "#080809"
+  surface: "#1f2025"
+  surface-soft: "#1a1a1c"
+  surface-press: "#424246"
+  ink: "#f5f5f5"
+  ink-soft: "#afafaf"
+  ink-dim: "#929292"
+  rule-strong: "#323236"
+  control: "#747474"
+  backdrop: "rgb(0 0 0 / 0.65)"
+  slow: "#43e066"
+  fast: "#ff3534"
+  fast-text: "#ff7a73"
+  warn: "#f7ad44"
 typography:
   display:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "24px"
     fontWeight: 700
     lineHeight: 1.2
   brand:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "20px"
     fontWeight: 700
     lineHeight: 1.2
   title:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "18px"
     fontWeight: 700
     lineHeight: 1.2
   body:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "15px"
+    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.45
   readout:
@@ -47,7 +47,7 @@ typography:
     fontWeight: 200
   key:
     fontFamily: "Geist Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    fontSize: "15px"
+    fontSize: "16px"
     fontWeight: 200
   scale:
     fontFamily: "Geist Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
@@ -116,12 +116,39 @@ A dark blue-black panel where color means only one thing: slow or fast. Blue-bla
 for everything else, fine-line faders for the hand, one graph that shows both rotors on the same
 clock. Layout and controls stay standard. History in `docs/adr/0001-score-design.md`.
 
+## Tokens
+
+Three tiers, in `src/ui/tokens.css` and in the Figma file LetItSpin (variables, same names, WEB code
+syntax `var(--…)`; `docs/adr/0007-design-tokens.md`):
+
+1. **Primitives** `--p-*`: raw values (`--p-blue-black-222`, `--p-space-10`, `--p-font-size-16`). Only the
+   semantic tier reads them; styles use them only for a spacing that has no semantic step.
+2. **Semantic**: meaning. Colors (`ground`, `ink`, `slow`…), spacing `--space-xs…2xl` (4, 8, 12, 16, 24, 32),
+   radii `--radius-marker` 2, `-small` 4, `-control` 6, `-dialog` 12, faces `--font` and `--font-mono`, sizes
+   `--font-size-caption` 13, `-body-small` 13, `-body` 16, `-title` 18, `-figure` 20, `-display` 24, weights `--weight-*`
+   (`--weight-mono` 200), line heights `--leading-*`.
+3. **Component**: one role in one component (`--button-primary-bg`, `--enum-bg-selected`, `--tab-underline`,
+   `--console-text`, `--score-staff`, `--bar-height`, `--control-height`…). A component reads its own tokens
+   first, then semantic ones.
+
+Text styles (Figma `LetItSpin/…`, font size and family bound to the semantic variables, so that changing a
+face or a size in the tokens changes every style; families bound on 2026-12-06): Brand, Display, Title, Tab,
+Tab small, Body, Body small (13px, 1.4: the status sentence), Body strong, Body bold, Guide text, Caps, Caption,
+and Mono/Figure, Figure large, Body, Caption, Console. In CSS a style is its size, weight and leading tokens together.
+
+Raw pixels remain only for geometry that is not a step of the scale (fader cap, LED, half-moon fractions,
+grid columns 118 / 92 / 176).
+
+The Figma file also holds the components (Button, Preset key, Tab, Enum, Fader, Param, Status, Half-moon,
+Top bar, Work head, Score, Guide panel, MIDI console, footer, popover, wiring dialog) and ten screen mockups
+(page `LetItSpin · Screens`).
+
 ## Colors
 
-- **Blue-black rule**: the darks (`ground`, `surface`, `surface-soft`, `surface-press`, `rule-strong`) take
-  the hue and chroma of the switch's painted metal, #1A1A22 (oklch 0.2215 0.0155 285), which is
-  `surface-soft` itself; each keeps its own lightness. Text, `control` and `backdrop` stay neutral
-  (user decision, 2026-12-06; it replaces the zero-chroma rule of 2026-11-23).
+- **Blue-black rule**: the darks (`ground` #080809, `surface-soft` #1A1A1C, `surface` #1F2025,
+  `rule-strong` #323236, `surface-press` #424246) are near-neutral with a faint cool tint; `ground` is
+  almost black. Text, `control` and `backdrop` stay neutral. The values are the Figma primitives,
+  which the owner set on 2026-12-06 (they replace the #1A1A22 hue-285 ramp of the same day).
 - **Mode rule**: green is Slow, red is Fast, Brake and everything else are `ink`, through `--voice`
   (`docs/adr/0003-color-by-mode.md`). Slow speed and fall time are green, fast speed and rise time red.
   Horn and low rotor are told apart by place and name, never by color.
@@ -137,27 +164,38 @@ clock. Layout and controls stay standard. History in `docs/adr/0001-score-design
 
 ## Typography
 
-Two faces, one job each (user decision, 2026-11-23), all bundled through `@fontsource`, no CDN.
+Three faces, one job each (user decisions, 2026-11-23 and 2026-12-06), all bundled through `@fontsource`, no CDN.
 
-- **Plus Jakarta Sans** (400, 500, 600, 700): all words. Titles and tabs in 600 and 700, labels and buttons in
+- **Instrument Sans** (400, 500, 600, 700; replaced Plus Jakarta Sans in the Figma `font/sans` token,
+  owner, 2026-12-06): all words. Titles and tabs in 600 and 700, labels and buttons in
   500, prose in 400.
 - **Geist Mono 200**: figures and the contents of keys. Values, past values, score times and scales,
-  guide figures, enum keys, selects, MIDI bytes (received bytes in 400). At this weight text under
-  18px uses full `ink` or the mode color; only unchosen enum keys go down to `ink-soft`.
+  guide figures, selects, MIDI bytes (received bytes in 400). At this weight text under
+  18px uses full `ink` or the mode color.
+- **Bebas Neue 400, 16px** (`--font-param`, Figma variable font/param): the labels of the enum keys and of the
+  preset keys (`--key-font`, Figma LetItSpin/Caps), capitals only; unchosen ones in `ink-soft`, `ink-dim` for presets.
 
 Single-line interface text is centered on its capitals (`text-box: trim-both cap alphabetic`), so
 both faces share one axis; boxes keep whole-pixel heights (bar controls 38px, keys and selects 36px).
 
-Scale: 13, 15, 18, 20, 24. Tabs and section titles are 18, the tabs of the guide panel 15; Slow, Brake and Fast above the graphs are 15 bold, captions
+Scale: 13, 16, 18, 20, 24 (body 16 since 2026-12-06, as in Figma). Tabs and section titles are 18, the tabs of the guide panel 16; Slow, Brake and Fast above the graphs are 16 bold, captions
 that must not read as navigation. Sentence case everywhere; capitals appear only on the preset and half-moon keys and where the machine's own
 menu prints them.
 
 ## Layout
 
-One bar (name "LetItSpin" in brand 20px with the 13px `ink-soft` line "MIDI rotary control for Leslie
-2101/2103 mk2" under it, dropped below 1260 px where it would truncate the MIDI port; preset, rotor, connection,
-save), then work area and guide
-(`clamp(320px, 26vw, 400px)`, can be closed), then the closed MIDI console. Two views: Sound and System.
+Two columns over the footer (owner's mockups, 2026-12-06). On the left, the bar over the work area only (name
+"LetItSpin" in brand 20px with the 13px `ink-soft` line "MIDI rotary control for Leslie 2101/2103 mk2" under it,
+dropped below 1260 px where it would run into the half-moon; the presets; the half-moon at its right end, 8px from
+it), then the work area. On the right, the guide (`clamp(320px, 26vw, 400px)`) from the top of the window down to
+the footer. Closed, the guide keeps only its switch, in a 111px column at the end of the bar's row: the bar
+stretches to it and the work area takes the whole width under it. The footer is always the full width, over
+everything (owner, 2026-12-06): credits on the left, the MIDI connection and Save to memory on the right. Three views, one tab each: Sound, System and MIDI console
+(the log of every message in and out, in a bordered panel that fills the work area, Clear at its top right; owner's
+mockup, 2026-12-06). The work head holds the tabs, the status sentence right after them (at most 256px, so it stays clear
+of the half-moon; on its own row below 1260 px; Body small in `ink-soft`, on the tabs' baseline, owner's Status
+component 2026-12-06); an error takes a row of its own. The Guide switch is in the guide itself.
+While the editor waits for the first dump, the tabs and the sentence are hidden.
 Rotor settings are two columns, one per rotor, split by a 1px `surface-soft` rule with 32px on each side
 (16px below 1260 px). Each column has its title and repeats the name of every row, so no figure reads as the label of
 the other rotor (drawn by the owner in Figma, 2026-11-24). Rows are grouped by mode in half-moon order (slow speed, fall time; brake time;
@@ -166,10 +204,10 @@ titled Character (Horn, Cabinet) and Bass settings (Level, Crossover); keys and 
 (6px key padding at 1300 px and below).
 Rows are 36px, column titles 42px, so that all of it fits at 1440x900 (chosen by the owner over three columns, with
 shorter faders, and over a third tab).
-Section rules are soft (`surface-soft`, `surface` on the guide); in Sound they keep 10px on both sides; only the console keeps an
+Section rules are soft (`surface-soft`, `surface` on the guide); in Sound they keep 10px on both sides; only the footer keeps an
 `ink` line. The graphs grow with the window height (56 to 124 px); at 1440x900 Sound fits without scrolling. Below 1260 px the system
 groups take one column. Minimum width 1100 px. Maximum width 1920 px (`--frame`): on wider screens the frame stays
-centered on `ground`; the bar and the console keep their full-width ground, their contents follow the frame.
+centered on `ground`; the footer keeps its full-width ground, its contents follow the frame.
 
 ## Elevation
 
@@ -199,14 +237,18 @@ Flat surfaces, told apart by grey steps and 1px lines. The LED glow is the only 
   (not on the name).
 
 ### Keys, selects, buttons
-- Lamp keys (presets): no outline, no fill. A point that lights `ink` plus a name; inactive name
+- Lamp keys (presets): no outline, no fill. A point that lights `ink` plus a name in Bebas Neue; inactive name
   in `ink-dim`, `ink` on hover. The active key sits on `ground`, with the control radius, darker than
-  the bar. A faint 1px rule separates them from the half-moon.
-- Enum keys: one `control` outline around the options. Others in `ink-soft`; the chosen one is `ink` on
-  `surface-press`. No solid white fill outside the primary button. Once edited, the key of the machine's own value is
-  outlined at 60% opacity, like the outline on a fader; no "was" text next to keys (assistive tech still gets it).
+  the bar.
+- Enum keys (Enum v2): a recessed pill (owner, 2026-12-06): fill from `surface-soft` (left) to `rule-strong`
+  (right), a 2px rim from `control` to `rule-strong` (at 74%), an 8px black inner shadow; options 23px high, 4px
+  inside, no dividers. Others in `ink-soft`, `ink` on hover; the chosen one
+  is a white pill (`ink`, its center slightly darker, #D4D4D4, raw in Figma) with `ground` text, like the
+  primary button (owner, 2026-12-06). No other solid white fill outside the primary button. Once edited, the key of the machine's own value is
+  outlined at 60% opacity (1px `ink` pill, 2px inside the key; owner, 2026-12-06), like the outline on a fader; no "was" text next to keys (assistive tech still gets it).
 - Primary button: ink. Disabled: outline and `ink-soft`, no opacity tricks.
-- Connection: one button with the state in words, opening a popover with ports, channel and dump.
+- Connection: one button with the state in words, at the right of the footer before Save to memory (8px apart),
+  opening a popover above it, 18px higher, right edges lined up, with ports, channel and dump.
 
 ### Half-moon (rotor switch)
 - A 3D render of the real switch (`design/half-moon.blend`), 300px wide, its top on the top of the bar and
@@ -214,11 +256,12 @@ Flat surfaces, told apart by grey steps and 1px lines. The LED glow is the only 
   `docs/adr/0006-half-moon-render.md`). The render carries the printed names and the LEDs (green, white, red).
 - A 13-frame image sequence: a mode change walks it at 12 fps; a drag shows the frame under the pointer.
   The command leaves on release, never while crossing Brake.
-- Slow, Brake and Fast are real keys, transparent over the printed names. Unknown mode: the switch is grey,
-  never see-through. Off without a MIDI output (simulator included): keys disabled, nothing plays.
+- Slow, Brake and Fast are real keys, transparent over the printed names. Unknown mode: a neutral image, lever in the
+  middle and no lamp lit (user decision, 2026-12-06), never see-through. Off without a MIDI output (simulator included): keys disabled, nothing plays.
 
 ### Credits
-- One 13px `ink-dim` line at the right end of the console bar: the version (from `package.json`), the licenses (editor and fonts), then the credits; a link turns `ink` on hover.
+- The footer is 50px (6px around the 38px buttons) on the console's ground with an `ink` line on top. One 13px
+  `ink-dim` line at its left: the version (from `package.json`), the licenses (editor and fonts), then the credits; a link turns `ink` on hover.
 
 ### Startup dialog
 - Only when no MIDI port can be reached (unsupported browser, access refused, no port): a port's name does not tell what
@@ -230,9 +273,11 @@ Flat surfaces, told apart by grey steps and 1px lines. The LED glow is the only 
   "Continue anyway"; once closed it stays closed for the session, and the focus goes to the startup dialog if open.
 
 ### Guide
-- Fixed right column, never a tooltip. "Guide", with the usual side panel icon and an arrow (right closes, left opens), shows and hides it from the top right
-  of the work area, on the line of the tabs and against the panel, on `surface-soft` when closed and `surface` when
-  open. An arrow in the
+- Fixed right column, never a tooltip. "Guide", with the usual side panel icon and an arrow (right closes, left opens), shows and hides it from the top
+  of the panel itself (12px from the top, so centered on the bar's height; 28px from its left edge; the guide's own
+  text 12px below), on `surface-soft` when closed and `surface` when open. Closed, the panel narrows to a 111px column
+  on the ground that holds only the switch, 8px from its edges, at the end of the bar's row (owner's screens 03 and 05,
+  2026-12-06; it was at the right of the work head before). An arrow in the
   panel, then a button at its foot, were not understood; in the top bar it truncated the MIDI port. Open at every start, so that the notices are seen (user decision, 2026-11-24). At rest, two 15px tabs (user decision, 2026-11-24): Welcome, with the
   trademark notice and the disclaimer, and How to read the graph. On a setting: title in the mode color, machine menu name, what it sets,
   what you hear, value (with raw data or display code) / range / default, figure for tone settings.
@@ -255,5 +300,5 @@ With reduced motion the rotors do not turn; the figures still update.
 - **Don't** tint the darks any other way than the blue-black, or add wood, tolex or metal texture to the
   interface (the half-moon render is the one exception); every mark on the score is data.
 - **Don't** add a toolbar strip; a state is one sentence above the score or a line in the popover.
-- **Don't** use raw colors in components; tokens only.
+- **Don't** use raw colors, sizes or radii in components; tokens only (component tier first).
 - **Don't** load fonts or assets from a CDN.

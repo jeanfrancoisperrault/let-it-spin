@@ -4,12 +4,12 @@
 .score-svg { display: block; width: 100%; }
 .score-svg text { font-family: var(--font); font-variant-numeric: lining-nums tabular-nums; }
 
-.score-staff { stroke: var(--rule-strong); stroke-width: 1; }
-.score-bar { stroke: var(--ink); stroke-width: 1; }
+.score-staff { stroke: var(--score-staff); stroke-width: 1; }
+.score-bar { stroke: var(--score-bar); stroke-width: 1; }
 .score-tick { stroke: var(--ink-soft); stroke-width: 1; }
-.score-scale { font-size: 13px; fill: var(--ink); }
-.score-svg .score-scale, .score-svg .score-time, .score-svg .score-held, .score-svg .score-rpm { font-family: var(--font-mono); font-weight: 200; word-spacing: 0; }
-.score-svg .score-command { font-size: 15px; font-weight: 700; fill: var(--voice); }
+.score-scale { font-size: var(--font-size-caption); fill: var(--ink); }
+.score-svg .score-scale, .score-svg .score-time, .score-svg .score-held, .score-svg .score-rpm { font-family: var(--font-mono); font-weight: var(--weight-mono); word-spacing: 0; }
+.score-svg .score-command { font-size: var(--font-size-body); font-weight: var(--weight-bold); fill: var(--voice); }
 
 .score-line { fill: none; stroke: var(--voice); stroke-width: 3; stroke-linejoin: round; transition: stroke-width 0.15s ease-out, opacity 0.15s ease-out; }
 .score-hit { fill: none; stroke: transparent; stroke-width: 20; pointer-events: stroke; cursor: pointer; }
@@ -19,11 +19,11 @@
 .score-head { fill: var(--voice); pointer-events: none; }
 .score-was { fill: none; stroke: var(--voice); stroke-width: 1.25; stroke-dasharray: 3 4; opacity: 0.75; }
 .score-head-was { fill: var(--ground); stroke: var(--voice); stroke-width: 1.75; }
-.score-time { font-size: 15px; fill: var(--voice-text); pointer-events: none; }
-.score-held { font-size: 13px; fill: var(--ink); pointer-events: none; }
+.score-time { font-size: var(--font-size-body); fill: var(--voice-text); pointer-events: none; }
+.score-held { font-size: var(--font-size-caption); fill: var(--ink); pointer-events: none; }
 
-.score-name { font-size: 15px; font-weight: 500; fill: var(--ink-soft); }
-.score-rpm { font-size: 20px; fill: var(--voice-text); }
+.score-name { font-size: var(--font-size-body); font-weight: var(--weight-medium); fill: var(--ink-soft); }
+.score-rpm { font-size: var(--font-size-figure); fill: var(--voice-text); }
 .score-disc { fill: none; stroke: var(--voice); stroke-width: 1.5; }
 .score-arm { stroke: var(--voice); stroke-width: 3; stroke-linecap: round; }
 .score-arm-tip { fill: var(--voice); }
