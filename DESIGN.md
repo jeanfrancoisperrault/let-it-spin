@@ -185,7 +185,7 @@ menu prints them.
 ## Layout
 
 Two columns over the footer (owner's mockups, 2026-12-06). On the left, the bar over the work area only (the
-32px product avatar "Dizzy Rotor", `src/assets/product-avatar.svg`, then 16px on, the name "LetItSpin" in brand 20px with the 13px `ink-soft` line "MIDI rotary control for Leslie 2101/2103 mk2" under it,
+32px product avatar "Dizzy Rotor", `src/assets/product-avatar.svg`, also the favicon, then 16px on, the name "LetItSpin" in brand 20px with the 13px `ink-soft` line "MIDI rotary control for Leslie 2101/2103 mk2" under it,
 dropped below 1260 px where it would run into the half-moon; the presets, centered between the brand and the
 half-moon; the half-moon at its right end, 8px from
 it), then the work area. On the right, the guide (`clamp(320px, 26vw, 400px)`) from the top of the window down to
