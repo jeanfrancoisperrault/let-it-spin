@@ -1,6 +1,6 @@
 # ADR 0002: Half-moon rotor switch
 
-- Status: accepted for the redesign branch, 2026-11-23
+- Status: accepted for the redesign branch, 2026-11-23. Drawing replaced by a 3D render: see ADR 0006.
 
 ## Context
 

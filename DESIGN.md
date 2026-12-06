@@ -207,12 +207,13 @@ Flat surfaces, told apart by grey steps and 1px lines. The LED glow is the only 
 - Connection: one button with the state in words, opening a popover with ports, channel and dump.
 
 ### Half-moon (rotor switch)
-- A panel in the bar's color that hangs 30px below it, with a three-position lever: Slow left, Brake
-  center, Fast right (`docs/adr/0002-half-moon-switch.md`). Drawn by the owner in Figma.
-- Slow, Brake and Fast are real keys in capitals; the lit LED has a 4px glow, the only one in the app.
-- Lever: `ground` body, `ink-soft` top, leaning outwards at both ends. Drag, or press the slot. The
-  command leaves on release, never while crossing Brake. Unknown mode: dashed, ghosted, no LED.
-- Off without a MIDI output (simulator included): keys disabled in `control`, lever still, nothing plays.
+- A 3D render of the real switch (`design/half-moon.blend`), 300px wide, its top on the top of the bar and
+  hanging 84px below it: Slow left, Brake center, Fast right (`docs/adr/0002-half-moon-switch.md`,
+  `docs/adr/0006-half-moon-render.md`). The render carries the printed names and the LEDs (green, white, red).
+- A 13-frame image sequence: a mode change walks it at 12 fps; a drag shows the frame under the pointer.
+  The command leaves on release, never while crossing Brake.
+- Slow, Brake and Fast are real keys, transparent over the printed names. Unknown mode: the switch is grey,
+  never see-through. Off without a MIDI output (simulator included): keys disabled, nothing plays.
 
 ### Credits
 - One 13px `ink-dim` line at the right end of the console bar: the version (from `package.json`), the licenses (editor and fonts), then the credits; a link turns `ink` on hover.

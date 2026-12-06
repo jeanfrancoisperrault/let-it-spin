@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LeverDrag, leverPath, nearestMode, positionOf } from '../ui/halfmoon-model';
+import { FRAME_COUNT, LeverDrag, frameAt, nearestMode, positionOf } from '../ui/halfmoon-model';
 
 describe('half-moon lever', () => {
   it('places slow left, brake center, fast right', () => {
@@ -11,19 +11,14 @@ describe('half-moon lever', () => {
       .toEqual(['slow', 'slow', 'brake', 'brake', 'brake', 'fast', 'fast']);
   });
 
-  it('draws every position with the same path structure, so CSS can animate it', () => {
-    const shape = (t: number) => leverPath(t).replace(/-?\d+(\.\d+)?/g, '#');
-    expect(shape(-1)).toBe(shape(0));
-    expect(shape(1)).toBe(shape(0));
+  it('shows the rendered frame of each position: slow first, brake in the middle, fast last', () => {
+    expect([frameAt(-1), frameAt(0), frameAt(1)]).toEqual([0, FRAME_COUNT >> 1, FRAME_COUNT - 1]);
   });
 
-  it('matches the drawing: a 32 px circle at center, leaning outwards at the ends', () => {
-    const xs = (t: number) => [...leverPath(t).matchAll(/[ML](-?[\d.]+) /g)].map((m) => Number(m[1]));
-    expect(Math.min(...xs(0))).toBeCloseTo(51.5, 0);
-    expect(Math.max(...xs(0))).toBeCloseTo(83.5, 0);
-    expect(Math.min(...xs(-1))).toBeCloseTo(0, 0);
-    expect(Math.max(...xs(-1))).toBeCloseTo(36.8, 0);
-    expect(Math.max(...xs(1))).toBeCloseTo(135, 0);
+  it('steps through every frame in between while the lever moves', () => {
+    expect(frameAt(-0.5)).toBe(3);
+    expect(frameAt(0.49)).toBe(9);
+    expect(frameAt(7)).toBe(FRAME_COUNT - 1);
   });
 });
 
