@@ -127,7 +127,7 @@ syntax `var(--…)`; `docs/adr/0007-design-tokens.md`):
    radii `--radius-marker` 2, `-small` 4, `-control` 6, `-dialog` 12, faces `--font` and `--font-mono`, sizes
    `--font-size-caption` 13, `-body-small` 13, `-body` 16, `-title` 18, `-figure` 20, `-display` 24, weights `--weight-*`
    (`--weight-mono` 200), line heights `--leading-*`.
-3. **Component**: one role in one component (`--button-primary-bg`, `--enum-bg-selected`, `--tab-underline`,
+3. **Component**: one role in one component (`--button-primary-bg`, `--enum-border`, `--tab-underline`,
    `--console-text`, `--score-staff`, `--bar-height`, `--control-height`…). A component reads its own tokens
    first, then semantic ones.
 

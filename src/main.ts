@@ -242,6 +242,8 @@ if (import.meta.env.DEV) {
   label();
   store.subscribe(label);
   button.addEventListener('click', async () => {
+    if (button.disabled) return;
+    button.disabled = true; // one start or stop at a time
     const sim = await import('./dev/sim-leslie');
     if (simulating) {
       const real = midi.ports().outputs;
@@ -258,6 +260,7 @@ if (import.meta.env.DEV) {
     }
     refreshSave();
     label();
+    button.disabled = false;
   });
   shell.footer.querySelector('.footer-actions')?.before(button);
 }
@@ -271,7 +274,16 @@ function selectPort(id: string | 'sim'): void {
   queue.flush();
   shell.setAlert('send', null);
   showMode(null);
+  const wasSimulating = simulating;
   simulating = id === SIM_LESLIE_ID && simSink !== null;
+  // Leaving the virtual Leslie: its recorded values are not the real machine's.
+  // Lock again until a real dump arrives, and forget the dump Save to memory would send.
+  if (wasSimulating && !simulating) {
+    dump.cancel(); // a recorded dump still arriving must not load either
+    shell.setDump(null, null);
+    lastDumpData = null;
+    store.unload();
+  }
   if (simulating) {
     hardwareSink = simSink;
     store.setConnection({ kind: 'port', id, name: STR.devSim.port });

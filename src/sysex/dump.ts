@@ -104,4 +104,11 @@ export class DumpCollector {
     }, this.#idle);
     return true;
   }
+
+  /** Drop a dump still arriving: it will not be reported. */
+  cancel(): void {
+    if (this.#timer !== null) clearTimeout(this.#timer);
+    this.#timer = null;
+    this.packets = [];
+  }
 }

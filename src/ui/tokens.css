@@ -132,14 +132,11 @@
   --key-font-size: var(--p-font-size-16);
 
   --control-height: var(--p-size-36);
-  --enum-bg: var(--ground);
   --enum-border: var(--control);
-  /* Enum v2, 2026-12-06: a recessed pill. Fill from surface-soft (left) to
-     rule-strong (right), a 2px rim from control (left) to rule-strong (74%). */
+  /* Enum v2, 2026-12-06: an outlined pill, no fill, a 2px control line centered on the edge. */
   --enum-border-width: var(--p-space-2);
   --enum-option-height: 23px;
   --enum-text: var(--ink-soft);
-  --enum-bg-selected: var(--surface-press);
   --enum-text-selected: var(--ink); /* hover and the was marker (Figma enum/text-selected) */
   /* The chosen option is a primary-button pill (Figma Enum optionv2, Selected=true),
      its center slightly darker: raw #D4D4D4 in Figma, no variable yet. */

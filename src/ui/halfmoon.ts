@@ -139,7 +139,6 @@ export function buildHalfMoon(): HalfMoon {
     onSelect: null,
     setMode(cmd) {
       mode = cmd;
-      root.toggleAttribute('data-unknown', cmd === null);
       for (const b of keys) b.setAttribute('aria-pressed', String(b.dataset['cmd'] === cmd));
       if (!drag) rest();
     },

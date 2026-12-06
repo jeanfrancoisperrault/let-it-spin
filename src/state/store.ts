@@ -181,6 +181,19 @@ export class Store {
   }
 
   /**
+   * Forget the loaded values (the dev-only virtual Leslie was left): back to the
+   * defaults and locked until a real dump arrives. Sends nothing.
+   */
+  unload(): void {
+    this.#state.presetValues = [defaultsForPreset(0), defaultsForPreset(1)];
+    this.#state.systemValues = systemDefaults();
+    this.#state.editedPreset = 0;
+    this.#state.loadedFromDevice = null;
+    this.#loaded = null;
+    this.#emit();
+  }
+
+  /**
    * The editor's values were just written to the Leslie's memory: they become
    * the reference. A write leaves nothing unsaved (it also sets the active
    * preset). The Leslie does not acknowledge it; only a dump checks it.

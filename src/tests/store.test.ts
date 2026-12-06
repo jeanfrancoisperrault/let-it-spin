@@ -96,3 +96,22 @@ describe('rotor commands', () => {
     for (const kind of ['simulator', 'no-port', 'denied', 'unsupported'] as const) expect(canSend({ kind })).toBe(false);
   });
 });
+
+describe('forgetting the loaded values', () => {
+  it('locks again, back to the defaults, and sends nothing', () => {
+    const store = new Store();
+    const fresh = new Store();
+    let sent = 0;
+    store.onSend = () => { sent++; };
+    load(store);
+    store.setValue('hornRiseTime', 6);
+    sent = 0;
+    store.unload();
+    expect(store.locked).toBe(true);
+    expect(store.state.loadedFromDevice).toBeNull();
+    expect(store.loadedValue('hornRiseTime')).toBeUndefined();
+    expect(store.state.presetValues).toEqual(fresh.state.presetValues);
+    expect(store.state.systemValues).toEqual(fresh.state.systemValues);
+    expect(sent).toBe(0);
+  });
+});
