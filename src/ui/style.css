@@ -258,9 +258,10 @@ h1, h2, h3 { font-weight: var(--weight-bold); line-height: var(--leading-tight);
 .is-edited .value-now { color: var(--voice-text); }
 .value-was { margin-top: 7px; font-size: var(--font-size-caption); color: var(--ink); white-space: nowrap; }
 
-/* Fader: a fine line, filled up to an upright stroke in the mode color. Native
-   range input: the thumb is a 14px target, only its middle is drawn. */
-.fader-box { position: relative; height: 30px; --cap: 14px; }
+/* Fader: a fine line filled in the mode color up to a small fader cap (owner's
+   Figma Fader, 2026-12-06): a dark cap with two grooves and a pointer in the mode
+   color. Native range input, the cap is the thumb. */
+.fader-box { position: relative; height: 30px; --cap: var(--fader-cap-width); --pointer: 2px; }
 .fader {
   -webkit-appearance: none;
   appearance: none;
@@ -276,18 +277,24 @@ h1, h2, h3 { font-weight: var(--weight-bold); line-height: var(--leading-tight);
 }
 .fader::-webkit-slider-runnable-track {
   height: 2px;
+  border-radius: 1px;
   background: linear-gradient(to right, var(--voice) var(--fill-at), var(--fader-track) var(--fill-at));
 }
 .fader::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: var(--cap);
-  height: 22px;
-  margin-top: -10px;
+  height: calc(var(--fader-cap-height) + var(--fader-cap-point));
+  margin-top: calc((2px - var(--fader-cap-height)) / 2); /* the body on the line, the point below */
   border: none;
-  background: linear-gradient(var(--voice) 0 0) center / 2px 100% no-repeat;
+  border-radius: 0;
+  /* Pointer in the mode color, round at the bottom, running into the point. */
+  background:
+    linear-gradient(var(--voice) 0 0) 50% 8px / var(--pointer) 8.5px no-repeat,
+    radial-gradient(circle closest-side, var(--voice) 95%, transparent) 50% calc(17.5px - var(--pointer)) / var(--pointer) var(--pointer) no-repeat,
+    var(--fader-cap-image) 0 0 / 100% 100% no-repeat;
+  filter: drop-shadow(var(--fader-cap-shadow));
 }
-.fader:hover::-webkit-slider-thumb,
-.fader:active::-webkit-slider-thumb { background-size: 4px 100%; }
+.fader:hover, .fader:active { --pointer: 3px; }
 .fader-scale {
   position: absolute;
   left: 7px;
@@ -298,15 +305,16 @@ h1, h2, h3 { font-weight: var(--weight-bold); line-height: var(--leading-tight);
   background-repeat: repeat-x;
 }
 .fader-was {
+  /* A faint pill as tall as the cap, outlined in the mode color, centered on the value. */
   position: absolute;
   top: 50%;
-  left: calc(var(--at) * (100% - var(--cap)) + var(--cap) / 2 - 3px);
-  width: 6px;
-  height: 22px;
-  margin-top: -11px;
-  border: 1.5px solid var(--voice-text);
+  left: calc(var(--at) * (100% - var(--cap)) + var(--cap) / 2 - var(--fader-was-width) / 2);
+  width: var(--fader-was-width);
+  height: var(--fader-cap-height);
+  margin-top: calc(var(--fader-cap-height) / -2);
+  border: var(--fader-was-stroke) solid var(--voice);
   border-radius: var(--radius-marker);
-  opacity: 0.6;
+  opacity: var(--fader-was-opacity);
 }
 
 /* ---------- Tone and system ---------- */
@@ -325,14 +333,11 @@ h1, h2, h3 { font-weight: var(--weight-bold); line-height: var(--leading-tight);
   display: inline-flex;
   align-items: center;
   align-self: center;
-  /* Figma centers its 2px rim on the edge: 4px from the fill's edge is 3px inside the rim. */
-  padding: calc(var(--enum-padding) - var(--enum-rim-width) / 2);
-  border: var(--enum-rim-width) solid transparent;
+  padding: var(--enum-padding);
   border-radius: var(--radius-pill);
-  background:
-    linear-gradient(to right, var(--enum-fill-start), var(--enum-fill-end)) padding-box,
-    linear-gradient(to right, var(--enum-rim-start), var(--enum-rim-end) 74%) border-box;
-  box-shadow: var(--enum-inner-shadow);
+  /* No fill: a 2px line centered on the edge, like Figma's CENTER stroke (owner, 2026-12-06). */
+  outline: var(--enum-border-width) solid var(--enum-border);
+  outline-offset: calc(var(--enum-border-width) / -2);
   width: fit-content;
 }
 .enum button {

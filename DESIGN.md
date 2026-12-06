@@ -231,21 +231,23 @@ Flat surfaces, told apart by grey steps and 1px lines. The LED glow is the only 
   command is sent or reported the speed reads "— rpm": a dump does not hold the rotor mode.
 
 ### Fader
-- Native range input: 2px line filled in the mode color up to a 2x22px upright stroke of the same color
-  (4px on hover and while dragging, 14px target), ticks at real detents, 6px outline (`--voice-text`, 60% opacity) at the
-  value last read from the machine or saved to it, once edited. Arrows, Shift+arrows, Delete or double-click
+- Native range input: 2px line filled in the mode color up to a small fader cap (owner, 2026-12-06): a 14x16px
+  body centered on the line with a 4px point below (an SVG in `--fader-cap-image`), dark gradient (#202020 to
+  #4B4B4B), light top edge, two grooves, a soft drop shadow, and a 2px pointer in the mode color, round at the
+  bottom and running into the point (3px on hover and while dragging). The line has round ends. The rest of the line is `surface` (`--fader-track`). Ticks at real detents. Once edited, a faint marker shows
+  the value last read from the machine or saved to it (owner, 2026-12-06): 6x16px, as tall as the cap, 1.5px
+  outline in the mode color, radius 2, 30% opacity, no fill, no shadow. Arrows, Shift+arrows, Delete or double-click
   (not on the name).
 
 ### Keys, selects, buttons
 - Lamp keys (presets): no outline, no fill. A point that lights `ink` plus a name in Bebas Neue; inactive name
   in `ink-dim`, `ink` on hover. The active key sits on `ground`, with the control radius, darker than
   the bar.
-- Enum keys (Enum v2): a recessed pill (owner, 2026-12-06): fill from `surface-soft` (left) to `rule-strong`
-  (right), a 2px rim from `control` to `rule-strong` (at 74%), an 8px black inner shadow; options 23px high, 4px
-  inside, no dividers. Others in `ink-soft`, `ink` on hover; the chosen one
+- Enum keys (Enum v2): an outlined pill (owner, 2026-12-06): no fill, a 2px `control` line centered on the
+  edge; options 23px high, 4px inside, no dividers. Others in `ink-soft`, `ink` on hover; the chosen one
   is a white pill (`ink`, its center slightly darker, #D4D4D4, raw in Figma) with `ground` text, like the
   primary button (owner, 2026-12-06). No other solid white fill outside the primary button. Once edited, the key of the machine's own value is
-  outlined at 60% opacity (1px `ink` pill, 2px inside the key; owner, 2026-12-06), like the outline on a fader; no "was" text next to keys (assistive tech still gets it).
+  outlined at 60% opacity (1px `ink` pill, 2px inside the key; owner, 2026-12-06), like the marker on a fader; no "was" text next to keys (assistive tech still gets it).
 - Primary button: ink. Disabled: outline and `ink-soft`, no opacity tricks.
 - Connection: one button with the state in words, at the right of the footer before Save to memory (8px apart),
   opening a popover above it, 18px higher, right edges lined up, with ports, channel and dump.
