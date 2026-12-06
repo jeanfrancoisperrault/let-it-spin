@@ -184,12 +184,13 @@ menu prints them.
 
 ## Layout
 
-Two columns over the footer (owner's mockups, 2026-12-06). On the left, the bar over the work area only (name
-"LetItSpin" in brand 20px with the 13px `ink-soft` line "MIDI rotary control for Leslie 2101/2103 mk2" under it,
-dropped below 1260 px where it would run into the half-moon; the presets; the half-moon at its right end, 8px from
+Two columns over the footer (owner's mockups, 2026-12-06). On the left, the bar over the work area only (the
+32px product avatar "Dizzy Rotor", `src/assets/product-avatar.svg`, then 16px on, the name "LetItSpin" in brand 20px with the 13px `ink-soft` line "MIDI rotary control for Leslie 2101/2103 mk2" under it,
+dropped below 1260 px where it would run into the half-moon; the presets, centered between the brand and the
+half-moon; the half-moon at its right end, 8px from
 it), then the work area. On the right, the guide (`clamp(320px, 26vw, 400px)`) from the top of the window down to
-the footer. Closed, the guide keeps only its switch, in a 111px column at the end of the bar's row: the bar
-stretches to it and the work area takes the whole width under it. The footer is always the full width, over
+the footer. Closed, the guide keeps only its switch, a 93px tab right after the end of the bar: the bar
+runs on into it and the work area takes the whole width under it. The footer is always the full width, over
 everything (owner, 2026-12-06): credits on the left, the MIDI connection and Save to memory on the right. Three views, one tab each: Sound, System and MIDI console
 (the log of every message in and out, in a bordered panel that fills the work area, Clear at its top right; owner's
 mockup, 2026-12-06). The work head holds the tabs, the status sentence right after them (at most 256px, so it stays clear
@@ -277,9 +278,10 @@ Flat surfaces, told apart by grey steps and 1px lines. The LED glow is the only 
 ### Guide
 - Fixed right column, never a tooltip. "Guide", with the usual side panel icon and an arrow (right closes, left opens), shows and hides it from the top
   of the panel itself (12px from the top, so centered on the bar's height; 28px from its left edge; the guide's own
-  text 12px below), on `surface-soft` when closed and `surface` when open. Closed, the panel narrows to a 111px column
-  on the ground that holds only the switch, 8px from its edges, at the end of the bar's row (owner's screens 03 and 05,
-  2026-12-06; it was at the right of the work head before). An arrow in the
+  text 12px below), on `surface` when open. Closed, the panel narrows to 93px and holds only the switch, now a tab of
+  the bar's color and height (62px, square corners, 12px inside), flush with the top and the right edge, right
+  after the end of the bar, which seems to run on into it (owner's screen 05, 2026-12-06; it was at the right of the
+  work head before, then a rounded button 8px inside the column, then a tab 18px after the bar). An arrow in the
   panel, then a button at its foot, were not understood; in the top bar it truncated the MIDI port. Open at every start, so that the notices are seen (user decision, 2026-11-24). At rest, two 15px tabs (user decision, 2026-11-24): Welcome, with the
   trademark notice and the disclaimer, and How to read the graph. On a setting: title in the mode color, machine menu name, what it sets,
   what you hear, value (with raw data or display code) / range / default, figure for tone settings.
@@ -287,7 +289,9 @@ Flat surfaces, told apart by grey steps and 1px lines. The LED glow is the only 
 ## Motion
 
 The playhead, the rotors, the half-moon lever and the slide of the guide panel (400 ms, ease-in-out, on its button only)
-are the only motion, and they carry state. Other transitions 150 to 200 ms.
+are the only motion, and they carry state. When the guide opens, its text fades in (200 ms) only after 300 ms,
+once the panel is nearly open; when it closes, the text fades out first (150ms), then the panel slides shut (owner, 2026-12-06).
+Other transitions 150 to 200 ms.
 With reduced motion the rotors do not turn; the figures still update.
 
 ## Do's and Don'ts

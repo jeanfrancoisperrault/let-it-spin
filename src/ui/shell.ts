@@ -9,6 +9,8 @@ import type { AppState, Store } from '../state/store';
 import { opensGuide } from './controls';
 import { el } from './dom';
 import { buildHalfMoon } from './halfmoon';
+// Product avatar "Dizzy Rotor" (owner's Figma).
+import AVATAR from '../assets/product-avatar.svg?url';
 import type { PortInfo } from '../midi/webmidi';
 import type { SpeedCommand } from '../midi/speed';
 
@@ -116,10 +118,12 @@ export function buildShell(store: Store): Shell {
 
   const header = el('header', { class: 'bar' },
     el('div', { class: 'brand-block' },
-      el('h1', { class: 'brand', text: STR.appTitle }),
-      el('p', { class: 'brand-tag', text: STR.appTagline })),
+      el('img', { class: 'brand-avatar', src: AVATAR, alt: '', width: '32', height: '32' }),
+      el('div', { class: 'brand-text' },
+        el('h1', { class: 'brand', text: STR.appTitle }),
+        el('p', { class: 'brand-tag', text: STR.appTagline }))),
     lampGroup(STR.presetAria, p1, p2),
-    el('div', { class: 'spacer' }), halfMoon.root);
+    halfMoon.root);
 
   // --- Status sentence ---
   const status = el('p', { class: 'status', role: 'status' });

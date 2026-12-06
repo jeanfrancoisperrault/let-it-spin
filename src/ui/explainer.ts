@@ -19,6 +19,10 @@ const REST_VIEWS: RestView[] = ['welcome', 'graph'];
 
 /** Same as --slide in style.css. */
 const SLIDE_MS = 400;
+/** On opening, the text fades in after the slide is mostly done: 300ms delay + 200ms fade (style.css). */
+const TEXT_IN_MS = 500;
+/** On closing, the text fades out first (--text-out), then the panel slides. */
+const TEXT_OUT_MS = 150;
 
 function rangeText(def: ParamDef): string {
   const m = def.mapping;
@@ -85,7 +89,7 @@ export function buildExplainer(store: Store): Explainer {
     const main = root.parentElement;
     main?.classList.add('is-sliding');
     clearTimeout(sliding);
-    sliding = setTimeout(() => main?.classList.remove('is-sliding'), SLIDE_MS + 50);
+    sliding = setTimeout(() => main?.classList.remove('is-sliding'), Math.max(TEXT_OUT_MS + SLIDE_MS, TEXT_IN_MS) + 50);
     setOpen(root.classList.contains('is-closed'));
   });
   setOpen(true);

@@ -60,24 +60,26 @@ h1, h2, h3 { font-weight: var(--weight-bold); line-height: var(--leading-tight);
 .brand, .brand-tag, .value-now, .value-was { display: block; }
 
 /* ---------- Top bar ---------- */
-/* Over the work area only, beside the guide; the half-moon at its right end. */
+/* Over the work area only, beside the guide; the half-moon at its right end and the
+   presets centered between the brand and it (owner's Figma). */
 .bar {
   position: relative; /* the half-moon hangs over the work area */
   z-index: 10;
   grid-row: 1;
   display: flex;
   align-items: center;
-  gap: var(--p-space-20);
   margin-right: var(--guide-space);
   padding: 0 var(--space-sm) 0 var(--space-xl);
   background: var(--bar-bg);
 }
-.brand-block { display: flex; flex-direction: column; gap: 7px; margin-right: var(--space-sm); white-space: nowrap; }
+.brand-block { display: flex; align-items: center; gap: var(--p-space-16); margin-right: var(--p-space-20); white-space: nowrap; }
+.brand-avatar { display: block; flex-shrink: 0; }
+.brand-text { display: flex; flex-direction: column; gap: 7px; }
 .brand { font-size: var(--font-size-figure); }
 .brand-tag { font-size: var(--font-size-caption); color: var(--ink-soft); }
-.spacer { flex: 1; }
 
 .lamps { display: flex; gap: var(--space-sm); }
+.bar > .lamps { flex: 1; justify-content: center; }
 .lamps button {
   display: flex;
   align-items: center;
@@ -166,9 +168,11 @@ h1, h2, h3 { font-weight: var(--weight-bold); line-height: var(--leading-tight);
    work area takes the whole width under it (Figma screens 03 and 05). */
 .main {
   --guide: clamp(320px, 26vw, 400px);
-  --guide-closed: 111px; /* the switch and 8px on each side */
+  --guide-closed: 93px; /* the Guide tab, right after the bar */
   --guide-space: var(--guide); /* what the bar and the work area leave to the guide */
   --slide: 400ms cubic-bezier(0.5, 0, 0.3, 1); /* ease-in-out */
+  --text-out: 150ms; /* closing: the guide's text goes first, then the panel slides */
+  --slide-delay: 0ms;
   position: relative;
   flex: 1;
   display: grid;
@@ -178,10 +182,10 @@ h1, h2, h3 { font-weight: var(--weight-bold); line-height: var(--leading-tight);
   max-width: var(--frame);
   margin-inline: auto;
 }
-.main:has(.explainer.is-closed) { --guide-space: var(--guide-closed); }
+.main:has(.explainer.is-closed) { --guide-space: var(--guide-closed); --slide-delay: var(--text-out); }
 .work { grid-row: 2; margin-right: var(--guide-space); padding: var(--p-space-30) var(--page-padding) var(--p-space-10); overflow-y: auto; }
 .main:has(.explainer.is-closed) .work { margin-right: 0; }
-.main.is-sliding :is(.bar, .work) { transition: margin-right var(--slide); }
+.main.is-sliding :is(.bar, .work) { transition: margin-right var(--slide) var(--slide-delay); }
 .work-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--page-padding); min-height: var(--button-height); margin-bottom: var(--space-sm); }
 .work-head::after { content: ""; order: 2; flex-basis: 100%; }
 .work-head > .status.is-error { order: 3; margin-top: var(--space-md); }
@@ -379,12 +383,19 @@ h1, h2, h3 { font-weight: var(--weight-bold); line-height: var(--leading-tight);
 .explainer.is-closed .guide-toggle { pointer-events: auto; }
 /* The switch is centered on the bar's height. */
 .guide-head { display: flex; padding: var(--space-md) var(--page-padding) 0; }
-.explainer.is-closed .guide-head { padding-inline: var(--space-sm); }
-.explainer.is-closed .guide-body { visibility: hidden; }
-/* Closing: the text stays visible, then leaves the tab order, once off screen. */
-.main.is-sliding .explainer { transition: width var(--slide), background-color var(--slide); }
-.main.is-sliding .guide-head { transition: padding var(--slide); }
-.main.is-sliding .guide-body { transition: visibility var(--slide); }
+/* Closed: the switch becomes a tab of the bar's color and height, flush with the top and the
+   right edge: the bar runs on into it (owner's Figma, 2026-12-06). */
+.explainer.is-closed .guide-head { padding: 0; }
+.explainer.is-closed .guide-toggle { flex: 1; height: var(--bar-height); border-radius: 0; background: var(--bar-bg); }
+.explainer.is-closed .guide-toggle:active { background: var(--surface-press); }
+.main.is-sliding .explainer { transition: width var(--slide) var(--slide-delay), background-color var(--slide) var(--slide-delay); }
+.main.is-sliding .guide-head { transition: padding var(--slide) var(--slide-delay); }
+.main.is-sliding .guide-toggle { transition: height var(--slide) var(--slide-delay), border-radius var(--slide) var(--slide-delay), background-color var(--slide) var(--slide-delay), color 0.15s ease-out; }
+/* Closing: the text fades out first, then the panel slides shut. Opening: the panel slides, and the text
+   fades in once it is nearly open (owner, 2026-12-06). Same timing as explainer.ts. */
+.explainer.is-closed .guide-body { visibility: hidden; opacity: 0; }
+.main.is-sliding .explainer.is-closed .guide-body { transition: visibility 0s var(--text-out), opacity var(--text-out) ease-out; }
+.main.is-sliding .explainer:not(.is-closed) .guide-body { transition: opacity 200ms ease-out 300ms; }
 /* Keeps its width, so that the text slides without wrapping again. */
 /* The switch's row, then 12px. */
 .guide-body { width: var(--guide); height: calc(100% - var(--bar-height)); padding: var(--space-md) var(--page-padding) var(--space-xl); overflow-y: auto; }
@@ -476,11 +487,11 @@ body:has(.mobile-notice) > :not(.mobile-notice) { display: none !important; } /*
   .tone .enum button { padding: 0 var(--p-space-6); }
 }
 @media (max-width: 1260px) {
-  .bar { gap: var(--p-space-14); padding-inline: var(--p-space-20); }
+  .bar { padding-inline: var(--p-space-20); }
   .lamps { gap: var(--p-space-2); }
   .lamps button { gap: 7px; padding: 0 9px; }
   .footer .btn { padding: 0 14px; }
-  .brand-block { margin-right: 0; }
+  .brand-block { gap: var(--space-md); margin-right: var(--p-space-14); }
   .brand-tag { display: none; } /* no room before the half-moon; the tab title keeps it */
   .brand { font-size: var(--font-size-title); }
   .system { grid-template-columns: 1fr; }
