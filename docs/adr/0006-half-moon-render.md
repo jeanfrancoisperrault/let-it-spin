@@ -11,13 +11,18 @@ moving from Slow to Fast. The owner wanted that render in place of the flat Figm
 
 ## Decision
 
-1. The switch is an image sequence: 13 PNG frames (12 fps, 0.5 s per step, transparent background,
-   optimized by the owner) in `src/assets/halfmoon/`. Frame 1 is Slow, 7 Brake, 13 Fast; each lights its LED.
-2. A mode change walks the frames at 12 fps, as rendered. Dragging shows the frame under the pointer.
-   With reduced motion the frame changes at once.
+1. The switch is an image sequence: 13 PNG frames (rendered at 12 fps, 0.5 s per step, 600 × 338,
+   transparent background) in `src/assets/halfmoon/`. Frame 1 is Slow, 7 Brake, 13 Fast. One LED and its
+   halo are always lit, by thirds of the travel: frames 1–4 Slow, 5–9 Brake, 10–13 Fast (owner's decision,
+   2026-12-06; the Blender drivers of the `LIS_LED_*` materials and `LED_*_Glow` lights follow the lever).
+2. A mode change walks the frames four times faster than rendered (1/48 s per frame, owner's choice,
+   2026-12-06). The frames are stacked and decoded once; a step only changes which one is visible.
+   Dragging shows the frame under the pointer. With reduced motion the frame changes at once.
 3. Slow, Brake and Fast stay real buttons, laid transparent over the printed names and LEDs; their text is
    visually hidden and still read by assistive tech. The focus ring is the app's usual one.
-4. Mode unknown: the center frame lights the Brake LED, so the whole switch is shown grey instead.
+4. Mode unknown: the center frame lights the Brake LED, so a neutral image is shown instead: the center
+   frame with its Brake LED put out (composited from the rendered frames, `src/assets/halfmoon-neutral.png`;
+   owner's decision 2026-12-06, it replaces the grey switch).
    No MIDI output: the keys are disabled. The image is never see-through (owner's request).
 5. 300px wide at every window size. The switch's top meets the top of the bar and hangs 84px below it.
 

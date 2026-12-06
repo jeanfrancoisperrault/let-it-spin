@@ -17,8 +17,9 @@
   height: calc(var(--hm-w) * 9 / 16);
   pointer-events: none;
   user-select: none;
-  transition: filter 0.15s ease-out;
+  visibility: hidden; /* stacked frames: one is shown (halfmoon.ts) */
 }
+.hm-image.is-shown { visibility: visible; }
 
 /* Hit areas, in fractions of the image (names at 22%, 50% and 78% across). */
 .hm-key {
@@ -29,7 +30,7 @@
   height: calc(var(--hm-w) * 9 / 16 * 0.19);
   padding: 0;
   border: none;
-  border-radius: var(--radius);
+  border-radius: var(--radius-control);
   background: none;
   cursor: pointer;
 }
@@ -51,8 +52,6 @@
 }
 .hm-lever.is-dragging { cursor: grabbing; }
 
-/* Mode not known yet: the center frame would read as Brake, so the switch is shown
-   grey (opaque: never see-through). */
-.halfmoon[data-unknown] .hm-image { filter: grayscale(1) brightness(0.8); }
+/* Mode not known yet: halfmoon.ts shows the neutral image (no lamp lit). */
 /* No MIDI output: the switch is off, keys disabled; the image stays as it is. */
 .halfmoon[data-off] .hm-lever { cursor: not-allowed; }

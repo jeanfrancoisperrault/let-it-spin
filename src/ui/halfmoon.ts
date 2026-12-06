@@ -7,6 +7,8 @@ import { STR } from '../content/i18n';
 import type { SpeedCommand } from '../midi/speed';
 import { el } from './dom';
 import { FRAME_COUNT, FRAME_MS, LeverDrag, TRAVEL, frameAt, positionOf } from './halfmoon-model';
+// Mode unknown: lever in the middle, no lamp lit (the brake frame with its lamp put out).
+import NEUTRAL from '../assets/halfmoon-neutral.png?url';
 
 // Rendered in Blender (design/half-moon.blend): lever from slow to fast.
 const FRAMES = Object.values(
@@ -16,19 +18,19 @@ if (FRAMES.length !== FRAME_COUNT) throw new Error(`half-moon: ${FRAMES.length} 
 
 export interface HalfMoon {
   root: HTMLElement;
-  /** Last mode sent or reported; null = unknown (switch dimmed, no light). */
+  /** Last mode sent or reported; null = unknown (lever in the middle, no lamp lit). */
   setMode(cmd: SpeedCommand | null): void;
   /** Off when no MIDI output is connected: it still shows the mode, and does nothing. */
   setEnabled(on: boolean): void;
   onSelect: ((cmd: SpeedCommand) => void) | null;
 }
 
+/** Time per frame when the lever moves on its own: four times as fast as rendered. */
+const STEP_MS = FRAME_MS / 4;
+
 export function buildHalfMoon(): HalfMoon {
   let mode: SpeedCommand | null = null;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  // Load every frame up front so the first move does not flicker.
-  for (const src of FRAMES) new Image().src = src;
 
   const key = (cmd: SpeedCommand): HTMLButtonElement => {
     // The name is printed on the image; the text stays for assistive tech.
@@ -39,36 +41,62 @@ export function buildHalfMoon(): HalfMoon {
   };
   const keys = [key('slow'), key('brake'), key('fast')];
 
-  const image = el('img', { class: 'hm-image', alt: '', draggable: 'false', decoding: 'async' });
+  // Every frame is its own stacked <img>, decoded once up front; a step only
+  // changes which one is visible. Swapping the src of one <img> decoded each
+  // PNG again at every step: blank frames, and steps longer than 1/12 s.
+  const frameImage = (src: string): HTMLImageElement => {
+    const img = el('img', { class: 'hm-image', alt: '', draggable: 'false', src });
+    img.decode().catch(() => {}); // decode now; it is shown when ready anyway
+    return img;
+  };
+  const images = FRAMES.map(frameImage);
+  const neutral = frameImage(NEUTRAL);
   const lever = el('div', { class: 'hm-lever', 'aria-hidden': 'true' });
-  const root = el('div', { class: 'halfmoon', role: 'group', 'aria-label': STR.speed.label }, image, lever, ...keys);
+  const root = el('div', { class: 'halfmoon', role: 'group', 'aria-label': STR.speed.label },
+    neutral, ...images, lever, ...keys);
 
   // --- Frames: the lever walks through the rendered positions at 12 fps. ---
-  let shown = -1;
-  let target = frameAt(0);
-  let timer = 0;
+  let visible: HTMLImageElement = neutral;
+  let shown = -1; // -1: the neutral image (mode unknown)
+  let raf = 0;
+  const reveal = (img: HTMLImageElement): void => {
+    if (img === visible) return;
+    img.classList.add('is-shown'); // show the new one before hiding the old: never a gap
+    visible.classList.remove('is-shown');
+    visible = img;
+  };
+  neutral.classList.add('is-shown');
   const show = (frame: number): void => {
-    if (frame === shown) return;
     shown = frame;
-    image.src = FRAMES[frame]!;
+    reveal(images[frame]!);
   };
-  const step = (): void => {
-    timer = 0;
-    if (shown === target) return;
-    show(shown + Math.sign(target - shown));
-    timer = window.setTimeout(step, FRAME_MS);
+  const stop = (): void => {
+    if (raf) window.cancelAnimationFrame(raf);
+    raf = 0;
   };
-  /** Go to a frame: at once while dragging or with reduced motion, else frame by frame. */
+  /** Go to a frame: at once while dragging, from the neutral image or with
+      reduced motion; else one frame per 1/48 s (four times the render's 12 fps,
+      owner's choice), timed on the clock. */
   const goTo = (frame: number, now: boolean): void => {
-    target = frame;
-    window.clearTimeout(timer);
-    timer = 0;
-    if (now || shown < 0 || reduced.matches) show(frame);
-    else step();
+    stop();
+    if (now || shown < 0 || reduced.matches) { show(frame); return; }
+    const from = shown;
+    const dir = Math.sign(frame - from);
+    const t0 = performance.now();
+    const tick = (t: number): void => {
+      // The first rAF timestamp can be earlier than t0 (start of that frame): never step back.
+      const steps = Math.min(Math.abs(frame - from), Math.max(1, Math.floor((t - t0) / STEP_MS) + 1));
+      show(from + dir * steps);
+      raf = shown === frame ? 0 : window.requestAnimationFrame(tick);
+    };
+    if (dir !== 0) tick(t0);
   };
 
   function rest(): void {
-    goTo(frameAt(mode === null ? 0 : positionOf(mode)), false);
+    if (mode !== null) { goTo(frameAt(positionOf(mode)), false); return; }
+    stop();
+    shown = -1; // the next mode shows at once
+    reveal(neutral);
   }
 
   // --- Drag: the command goes out on release only (halfmoon-model). ---
