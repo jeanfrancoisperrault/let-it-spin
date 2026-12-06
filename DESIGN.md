@@ -260,7 +260,7 @@ Flat surfaces, told apart by grey steps and 1px lines. The LED glow is the only 
 - A 13-frame image sequence: a mode change walks it at 12 fps; a drag shows the frame under the pointer.
   The command leaves on release, never while crossing Brake.
 - Slow, Brake and Fast are real keys, transparent over the printed names. Unknown mode: a neutral image, lever in the
-  middle and no lamp lit (user decision, 2026-12-06), never see-through. Off without a MIDI output (simulator included): keys disabled, nothing plays.
+  middle and no lamp lit (user decision, 2026-12-06), never see-through. Off without a MIDI output ("No output" included): keys disabled, nothing plays.
 
 ### Credits
 - The footer is 50px (6px around the 38px buttons) on the console's ground with an `ink` line on top. One 13px

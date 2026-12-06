@@ -32,7 +32,7 @@ export const STR = {
       unsupported: 'No Web MIDI',
       denied: 'MIDI denied',
       'no-port': 'No MIDI port',
-      simulator: 'Simulator',
+      simulator: 'No output',
     },
   },
   score: {
@@ -83,16 +83,16 @@ export const STR = {
   defaultShort: 'default',
   rawData: 'data',
   display: 'display',
-  simulator: 'Simulator',
-  simulatorNote: 'Simulator mode — messages are logged to the MIDI console, nothing is sent.',
+  simulator: 'No output',
+  simulatorNote: 'No MIDI output selected — messages are logged to the MIDI console, nothing is sent.',
   channel: 'Channel',
   states: {
     unsupported:
-      'Web MIDI is not available in this browser. Use Chrome or Edge; simulator mode still works.',
+      'Web MIDI is not available in this browser. Use Chrome or Edge. The editor still opens; nothing is sent.',
     denied:
       'MIDI access denied. Allow MIDI in the browser (icon left of the URL), then reload.',
     noPort: 'No MIDI port detected. Connect the Leslie (or a MIDI interface) and it will appear here.',
-    portLost: 'MIDI port lost — check the cable. Falling back to the simulator.',
+    portLost: 'MIDI port lost — check the cable. Nothing is sent until an output is selected.',
   },
   vizCaptions: {
     crossover: 'Signal split between the two ways.',

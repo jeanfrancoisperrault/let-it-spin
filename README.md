@@ -29,7 +29,7 @@ Changes go to the speaker live, over MIDI.
 - **A guide**: hover or focus a setting to read what it sets, what you hear, its range and its default.
 - **Reads the Leslie** from a DUMP OUT, shows what differs since, and writes the settings back to its memory.
 - **Saves the dump** as a `.syx` file, to keep a copy.
-- **A MIDI console** that shows every message, and a simulator when nothing is connected.
+- **A MIDI console** that shows every message, including what would be sent when no output is selected.
 
 ## What you need
 
