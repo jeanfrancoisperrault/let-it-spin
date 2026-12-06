@@ -1,15 +1,15 @@
 ---
 name: LetItSpin
-description: Neutral black and white editor; green and red code the rotor mode, slow and fast
+description: Blue-black and white editor; green and red code the rotor mode, slow and fast
 colors:
-  ground: "oklch(0.17 0 0)"
-  surface: "oklch(0.265 0 0)"
-  surface-soft: "oklch(0.225 0 0)"
-  surface-press: "oklch(0.38 0 0)"
+  ground: "oklch(0.17 0.0155 285)"
+  surface: "oklch(0.265 0.0155 285)"
+  surface-soft: "#1a1a22"
+  surface-press: "oklch(0.38 0.0155 285)"
   ink: "oklch(0.97 0 0)"
   ink-soft: "oklch(0.755 0 0)"
   ink-dim: "oklch(0.66 0 0)"
-  rule-strong: "oklch(0.37 0 0)"
+  rule-strong: "oklch(0.37 0.0155 285)"
   control: "oklch(0.56 0 0)"
   backdrop: "oklch(0 0 0 / 0.65)"
   slow: "oklch(0.8 0.21 147)"
@@ -112,14 +112,16 @@ components:
 
 **Creative North Star: "The half-moon in the dark"**
 
-A dark, strictly neutral panel where color means only one thing: slow or fast. Black, white and grey
+A dark blue-black panel where color means only one thing: slow or fast. Blue-black, white and grey
 for everything else, fine-line faders for the hand, one graph that shows both rotors on the same
 clock. Layout and controls stay standard. History in `docs/adr/0001-score-design.md`.
 
 ## Colors
 
-- **Neutral rule**: every ground, surface, text and outline has zero chroma. No warm or cool tint
-  (user decision, 2026-11-23).
+- **Blue-black rule**: the darks (`ground`, `surface`, `surface-soft`, `surface-press`, `rule-strong`) take
+  the hue and chroma of the switch's painted metal, #1A1A22 (oklch 0.2215 0.0155 285), which is
+  `surface-soft` itself; each keeps its own lightness. Text, `control` and `backdrop` stay neutral
+  (user decision, 2026-12-06; it replaces the zero-chroma rule of 2026-11-23).
 - **Mode rule**: green is Slow, red is Fast, Brake and everything else are `ink`, through `--voice`
   (`docs/adr/0003-color-by-mode.md`). Slow speed and fall time are green, fast speed and rise time red.
   Horn and low rotor are told apart by place and name, never by color.
@@ -250,7 +252,8 @@ With reduced motion the rotors do not turn; the figures still update.
 - **Do** keep every setting reachable through a standard control.
 
 ### Don't:
-- **Don't** tint the neutrals, or add wood, tolex or metal texture; every mark on the score is data.
+- **Don't** tint the darks any other way than the blue-black, or add wood, tolex or metal texture to the
+  interface (the half-moon render is the one exception); every mark on the score is data.
 - **Don't** add a toolbar strip; a state is one sentence above the score or a line in the popover.
 - **Don't** use raw colors in components; tokens only.
 - **Don't** load fonts or assets from a CDN.

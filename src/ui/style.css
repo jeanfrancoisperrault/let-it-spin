@@ -1,4 +1,5 @@
-/* Leslie 2101/2103 mk2 editor (DESIGN.md): neutral black and white, no tint.
+/* Leslie 2101/2103 mk2 editor (DESIGN.md): blue-black darks from the switch's
+   painted metal (#1A1A22), neutral text.
    Color codes the rotor mode only. --voice carries it: green = slow,
    red = fast, ink = brake and everything else. */
 
@@ -6,14 +7,14 @@
 
 :root {
   color-scheme: dark;
-  --ground: oklch(0.17 0 0);
-  --surface: oklch(0.265 0 0);
-  --surface-soft: oklch(0.225 0 0);
-  --surface-press: oklch(0.38 0 0);
+  --ground: oklch(0.17 0.0155 285);
+  --surface: oklch(0.265 0.0155 285);
+  --surface-soft: #1a1a22; /* the owner's blue-black: oklch(0.2215 0.0155 285) */
+  --surface-press: oklch(0.38 0.0155 285);
   --ink: oklch(0.97 0 0);
   --ink-soft: oklch(0.755 0 0);
   --ink-dim: oklch(0.66 0 0);
-  --rule-strong: oklch(0.37 0 0);
+  --rule-strong: oklch(0.37 0.0155 285);
   --control: oklch(0.56 0 0);
   --backdrop: oklch(0 0 0 / 0.65);
   --warn: oklch(0.8 0.145 72);
