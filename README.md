@@ -2,7 +2,7 @@
 
 MIDI rotary control for Leslie 2101/2103 mk2.
 
-**Version 0.9.1, beta.** It does what it is meant to do, but has been tested on one speaker only. Keep a copy of
+**Version 0.9.2, beta.** It does what it is meant to do, but has been tested on one speaker only. Keep a copy of
 your settings before you use it.
 
 A web editor for the Leslie 2101 mk2 and 2103 mk2 rotary speakers. It replaces the front panel
@@ -137,4 +137,4 @@ is not liable for any malfunction, damage or loss of settings that may follow fr
 the names and trademarks above. Third parties: Plus Jakarta Sans and Geist Mono (SIL Open Font License,
 [full text](public/licenses.txt)); some agent skills in `.claude/skills/` (MIT, see their license file there).
 
-Credits: [jf.cool](https://jf.cool)
+An open-source project by [touchetouche](https://audio.touchetouche.pt/let-it-spin/)

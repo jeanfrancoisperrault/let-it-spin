@@ -475,7 +475,7 @@ body:has(.mobile-notice) > :not(.mobile-notice) { display: none !important; } /*
 .footer-actions { display: flex; gap: var(--space-sm); margin-left: auto; }
 .dev-sim + .footer-actions { margin-left: 0; }
 .credits { font-size: var(--font-size-caption); color: var(--ink-dim); white-space: nowrap; text-box: trim-both cap alphabetic; }
-.version, .licenses { margin-right: var(--space-md); }
+.version, .licenses, .source { margin-right: var(--space-md); }
 .credits a { position: relative; color: inherit; text-decoration: underline; text-decoration-color: var(--control); text-underline-offset: 3px; transition: color 0.15s ease-out; }
 .credits a::after { content: ""; position: absolute; inset: -8px -6px; }
 .credits a:hover { color: var(--ink); text-decoration-color: currentColor; }

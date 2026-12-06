@@ -1,7 +1,7 @@
 {
   "name": "let-it-spin",
   "private": true,
-  "version": "0.9.1",
+  "version": "0.9.2",
   "license": "MIT",
   "type": "module",
   "description": "Desktop-first web editor for the Leslie 2101 mk2 and 2103 mk2 rotary speakers (Web MIDI, NRPN + SysEx)",

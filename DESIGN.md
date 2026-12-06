@@ -264,7 +264,7 @@ Flat surfaces, told apart by grey steps and 1px lines. The LED glow is the only 
 
 ### Credits
 - The footer is 50px (6px around the 38px buttons) on the console's ground with an `ink` line on top. One 13px
-  `ink-dim` line at its left: the version (from `package.json`), the licenses (editor and fonts), then the credits; a link turns `ink` on hover.
+  `ink-dim` line at its left: the version (from `package.json`), the licenses (editor and fonts), "Source code" (the GitHub repository), then "An open-source project by touchetouche" (the name linked to LetItSpin's page on the site); a link turns `ink` on hover.
 
 ### Startup dialog
 - Only when no MIDI port can be reached (unsupported browser, access refused, no port): a port's name does not tell what

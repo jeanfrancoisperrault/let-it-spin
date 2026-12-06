@@ -1,4 +1,5 @@
-Leslie 2101/2103 mk2 Editor
+LetItSpin · MIDI rotary control for Leslie 2101/2103 mk2
+by audio.touchetouche, https://audio.touchetouche.pt/let-it-spin/
 
 MIT License
 
