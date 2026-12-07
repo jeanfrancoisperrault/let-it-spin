@@ -19,6 +19,8 @@ export interface Panels {
   play(cmd: SpeedCommand | null): void;
   /** The waiting screen asks for the wiring diagram. */
   onWiring: (() => void) | null;
+  /** The MIDI input listened to (null: none), shown on the waiting screen. */
+  setInput(name: string | null): void;
 }
 
 type View = 'sound' | 'system' | 'console';
@@ -39,6 +41,17 @@ export function buildPanels(
   // Waiting instructions, shown until the first dump from the Leslie.
   const steps = el('ol', { class: 'waiting-steps' });
   for (const s of STR.waiting.steps) steps.append(el('li', { text: s }));
+  // Under step 1, the ports in use: a dump sent to another input never arrives.
+  const outputName = el('span', { class: 'waiting-port' });
+  const inputName = el('span', { class: 'waiting-port' });
+  steps.firstElementChild?.append(el('span', { class: 'waiting-ports' },
+    el('span', {}, `${STR.waiting.output} `, outputName), ' ', // the space keeps the two apart for screen readers
+    el('span', {}, `${STR.waiting.input} `, inputName)));
+  const showPort = (span: HTMLElement, name: string | null, none: string): void => {
+    span.textContent = name ?? none;
+    span.classList.toggle('is-none', name === null);
+  };
+  showPort(inputName, null, STR.noInput);
   const wiring = el('button', { type: 'button', class: 'btn btn-outline', text: STR.waiting.wiring });
   const rotorNote = el('p', { class: 'waiting-note', text: STR.waiting.note });
   const waiting = el('section', { class: 'waiting', role: 'status' },
@@ -100,8 +113,11 @@ export function buildPanels(
   const panels: Panels = {
     root,
     onWiring: null,
+    setInput: (name) => showPort(inputName, name, STR.noInput),
     update(state) {
       paint();
+      const c = state.connection;
+      showPort(outputName, c.kind === 'port' ? c.name : null, STR.simulator);
       rotorNote.hidden = !canSend(state.connection);
       score.update(state);
       for (const row of rows) row.update(state);

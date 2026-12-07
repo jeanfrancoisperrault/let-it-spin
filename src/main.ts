@@ -275,6 +275,7 @@ if (import.meta.env.DEV) {
 
 function selectInput(id: string | null): void {
   selectedInputId = midi.listen(id, onIncoming) ? id : null;
+  panels.setInput(midi.ports().inputs.find((p) => p.id === selectedInputId)?.name ?? null);
 }
 
 function selectPort(id: string | 'sim'): void {
