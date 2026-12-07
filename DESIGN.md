@@ -273,7 +273,7 @@ popover are the only exceptions.
 
 ### Dump received
 - When a dump from the Leslie is loaded: a white popover (`ink`, `ground` text, radius `dialog`, soft drop
-  shadow) centered in the window, the only white surface of the interface (owner's decision, ADR 0011). A
+  shadow) centered on the work area (the controls, without the guide), the only white surface of the interface (owner's decision, ADR 0011). A
   check in a circle, "Settings received from the Leslie" in Display, then the preset and whether it matches
   its memory. No motion; it leaves after 5 s (kept while hovered), on a click or on Escape, takes no focus.
 

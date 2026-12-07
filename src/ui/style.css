@@ -381,14 +381,15 @@ h1, h2, h3 { font-weight: var(--weight-bold); line-height: var(--leading-tight);
 .waiting-port.is-none { color: var(--ink-soft); font-weight: var(--weight-regular); }
 
 /* ---------- Dump received ---------- */
-/* Centered in the window, above everything (top layer); a click closes it. */
+/* Centered on the work area (its box is set from the script), above everything
+   (top layer); a click closes it. */
 .dump-notice {
   inset: 0;
   margin: auto;
   display: none;
   align-items: center;
   gap: var(--space-md);
-  max-width: min(480px, calc(100vw - 2 * var(--page-padding)));
+  max-width: 480px;
   padding: var(--p-space-20) var(--p-space-24);
   border: 0;
   border-radius: var(--radius-dialog);
