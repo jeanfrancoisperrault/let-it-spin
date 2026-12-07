@@ -74,6 +74,9 @@ export const STR = {
     ],
     wiring: 'Show the wiring',
     note: 'The Slow, Fast and Brake buttons already work.',
+    /** Under step 1: the ports in use right now. */
+    output: 'Output:',
+    input: 'Input:',
   },
   console: 'MIDI console',
   consoleEmpty: 'No messages sent yet.',
