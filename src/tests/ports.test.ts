@@ -12,6 +12,7 @@ describe('pickPort', () => {
     expect(pickPort(OWNER)?.name).toBe('MIDISPORT 2x2 Anniv A ');
     expect(pickPort([port('MIDISPORT 2x2 Port B'), port('MIDISPORT 2x2 Port A')])?.name).toBe('MIDISPORT 2x2 Port A');
     expect(pickPort([port('MIDISPORT 2x2 B'), port('MIDISPORT 2x2 A')])?.name).toBe('MIDISPORT 2x2 A');
+    expect(pickPort([port('USB MidiSport 2x2 (Port B)'), port('USB MidiSport 2x2 (Port A)')])?.name).toBe('USB MidiSport 2x2 (Port A)');
   });
 
   it('falls back to a port named after the Leslie', () => {

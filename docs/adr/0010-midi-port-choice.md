@@ -15,7 +15,7 @@ port in Chrome's list, which was the network session. The choice was also forgot
 
 1. the port the owner chose last, by name (port ids can change between sessions), kept in `localStorage`
    separately for the output and the input;
-2. the MidiSport port A, whatever the model calls it ("Port A", "Anniv A", "A");
+2. the MidiSport port A, whatever the model calls it ("Port A", "Anniv A", "A", "(Port A)" on Windows);
 3. a port named after the Leslie (Leslie, 2101, 2103);
 4. the first port that is not a network session or a virtual bus (Réseau, Network, Session, IAC, Bus,
    Virtual, loopMIDI).

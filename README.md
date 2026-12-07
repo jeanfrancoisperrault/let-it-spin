@@ -60,7 +60,7 @@ Then open http://localhost:5173 in Chrome or Edge.
 
 ## First use
 
-1. Check the MIDI output, the MIDI input and the channel in the MIDI connection (top bar). The Leslie
+1. Check the MIDI output, the MIDI input and the channel in the MIDI connection (bottom right). The Leslie
    listens on channel 1 out of the box (CONTROL CH).
 2. On the Leslie, turn FUNCTION to DUMP OUT, then press VALUE until `dP` blinks.
 3. When the blinking stops, the editor shows the real settings of the machine.

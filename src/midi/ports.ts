@@ -5,8 +5,9 @@
 import type { PortInfo } from './webmidi';
 
 const PREFERRED = [
-  // Port A of a MidiSport, whatever the model calls it: "Port A", "Anniv A", "A".
-  /midisport.*\s(?:port\s*)?a\s*$/i,
+  // Port A of a MidiSport, whatever the model calls it: "Port A", "Anniv A",
+  // "A", or "(Port A)" on Windows.
+  /midisport.*[\s(](?:port\s*)?a\)?\s*$/i,
   /leslie|2101|2103/i,
 ];
 
