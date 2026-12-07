@@ -13,7 +13,7 @@ be impossible to miss.
 ## Decision
 
 When a dump is decoded and loaded, a white popover (`ink` background, `ground` text) opens in the center of
-the window: a check, "Settings received from the Leslie", then the selected preset and whether it matches
+the work area (the controls, without the guide; owner, 2026-12-07): a check, "Settings received from the Leslie", then the selected preset and whether it matches
 its memory (or how many settings are not in it). It is the only white surface and, with the LED glow, the
 only shadow of the interface: the owner chose it to stand out.
 

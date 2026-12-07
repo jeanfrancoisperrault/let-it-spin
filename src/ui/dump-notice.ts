@@ -1,5 +1,5 @@
 // White popover, impossible to miss, shown when a dump from the Leslie is
-// loaded. It needs no answer: it leaves after a few seconds, on a click or on
+// loaded, centered on the work area (the controls, without the guide). It needs no answer: it leaves after a few seconds, on a click or on
 // Escape, and stays while hovered. It takes no focus.
 
 import { STR } from '../content/i18n';
@@ -11,7 +11,8 @@ export interface DumpNotice {
   show(title: string, detail: string): void;
 }
 
-export function buildDumpNotice(): DumpNotice {
+/** `area`: the element to center on (the work area). */
+export function buildDumpNotice(area: HTMLElement): DumpNotice {
   const title = el('p', { class: 'dump-notice-title' });
   const detail = el('p', { class: 'dump-notice-detail' });
   const check = svgEl('svg', { width: '28', height: '28', viewBox: '0 0 22 22', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5' },
@@ -41,11 +42,23 @@ export function buildDumpNotice(): DumpNotice {
     if (ev.key === 'Escape') hide();
   });
 
+  // The popover lives in the top layer: give it the work area's box, and
+  // margin: auto centers it there.
+  const place = (): void => {
+    const r = area.getBoundingClientRect();
+    const doc = document.documentElement;
+    root.style.inset = `${r.top}px ${doc.clientWidth - r.right}px ${doc.clientHeight - r.bottom}px ${r.left}px`;
+  };
+  window.addEventListener('resize', () => {
+    if (root.matches(':popover-open')) place();
+  });
+
   return {
     root,
     show(t, d) {
       title.textContent = t;
       detail.textContent = d;
+      place();
       if (!root.matches(':popover-open')) root.showPopover();
       start();
     },
