@@ -52,6 +52,20 @@
 }
 .hm-lever.is-dragging { cursor: grabbing; }
 
-/* Mode not known yet: halfmoon.ts shows the neutral image (no lamp lit). */
+/* Mode not known yet: halfmoon.ts shows the bare switch (no lever, lamps or names).
+   Once the dump is read, a quiet two-line hint sits on its plate. */
+.hm-hint {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: calc(var(--hm-w) * 9 / 16 * 0.14 - var(--hm-w) * 0.039);
+  font-size: var(--font-size-caption);
+  line-height: var(--leading-body);
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+.hm-hint-title { display: block; color: var(--ink); font-weight: var(--weight-medium); }
 /* No MIDI output: the switch is off, keys disabled; the image stays as it is. */
 .halfmoon[data-off] .hm-lever { cursor: not-allowed; }
