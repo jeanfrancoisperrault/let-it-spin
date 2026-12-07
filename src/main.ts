@@ -30,6 +30,8 @@ import { MidiOverlay } from './ui/overlay';
 import { dialogFor } from './ui/overlay-model';
 import { buildPanels } from './ui/panels';
 import { buildShell } from './ui/shell';
+import { buildDumpNotice } from './ui/dump-notice';
+import { dumpNotice } from './ui/dump-notice-model';
 import { showMobileNoticeIfNeeded } from './ui/mobile-notice';
 
 /** Leslie Mode data values, in order. */
@@ -38,6 +40,7 @@ const MODES: SpeedCommand[] = ['slow', 'fast', 'brake'];
 const store = new Store();
 const shell = buildShell(store);
 const explainer = buildExplainer(store);
+const dumpPopover = buildDumpNotice();
 const panels = buildPanels(store, shell.status, shell.consolePanel);
 panels.onWiring = () => overlay.show('wiring');
 
@@ -172,6 +175,8 @@ dump.onComplete = (packets) => {
     refreshSave();
     store.loadFromDevice(decoded);
     overlay.close(); // the Leslie answers: nothing left to explain
+    const notice = dumpNotice(decoded);
+    dumpPopover.show(notice.title, notice.detail);
     const names = decoded.unsaved.map((id) => PARAMS.find((d) => d.id === id)?.manualName ?? id);
     shell.logMessage({ dir: 'in', hex: '  ⤷', text: `Editor loaded from dump · preset ${decoded.selectedPreset + 1}` +
       (names.length ? ` · not saved with MEMORY: ${names.join(', ')}` : '') +
@@ -392,7 +397,7 @@ if (!app) throw new Error('#app mount point missing');
 const main = document.createElement('main');
 main.className = 'main';
 main.append(shell.header, panels.root, explainer.root);
-app.append(main, shell.footer);
+app.append(main, shell.footer, dumpPopover.root);
 
 store.subscribe((state) => {
   shell.update(state);
