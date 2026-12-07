@@ -16,6 +16,7 @@ import type { MidiSink } from './midi/types';
 import { WebMidi } from './midi/webmidi';
 import type { PortInfo } from './midi/webmidi';
 import { EchoFilter } from './midi/echo';
+import { pickPort } from './midi/ports';
 import { encodeSpeed } from './midi/speed';
 import type { SpeedCommand } from './midi/speed';
 import { NrpnParser } from './midi/nrpn-parser';
@@ -57,16 +58,23 @@ let simulating = false;
 let simSink: MidiSink | null = null;
 const SIM_LESLIE_ID = 'dev-sim-leslie';
 
-// Preferred ports: the MidiSport 2x2 port A (brief), then anything that looks
-// like a Leslie.
-const PREFERRED = [/midisport.*port\s*a\b/i, /leslie|2101|2103/i];
-function pickPort(ports: PortInfo[]): PortInfo | undefined {
-  for (const re of PREFERRED) {
-    const hit = ports.find((p) => re.test(p.name));
-    if (hit) return hit;
-  }
-  return ports[0];
+// The ports the owner chose last (by name: port ids can change between
+// sessions), so a reload keeps them. Choosing a port sends nothing.
+const OUT_KEY = 'letitspin.midiOut';
+const IN_KEY = 'letitspin.midiIn';
+function remembered(key: string): string | null {
+  try { return localStorage.getItem(key); } catch { return null; }
 }
+function remember(key: string, name: string | null): void {
+  try {
+    if (name) localStorage.setItem(key, name);
+    else localStorage.removeItem(key);
+  } catch { /* storage blocked: the automatic choice still works */ }
+}
+const pickOutput = (ports: PortInfo[]) => pickPort(ports, remembered(OUT_KEY));
+const pickInput = (ports: PortInfo[]) => pickPort(ports, remembered(IN_KEY));
+/** The owner chose "No output" in this session: a port plugged in later is not taken. */
+let ownerChoseNoOutput = false;
 
 function toHex(bytes: Uint8Array): string {
   return Array.from(bytes, (b) => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
@@ -247,7 +255,7 @@ if (import.meta.env.DEV) {
     const sim = await import('./dev/sim-leslie');
     if (simulating) {
       const real = midi.ports().outputs;
-      const pick = pickPort(real);
+      const pick = pickOutput(real);
       shell.setPorts(portsWithSim(real), pick ? pick.id : 'sim');
       selectPort(pick ? pick.id : 'sim');
     } else {
@@ -307,14 +315,19 @@ function selectPort(id: string | 'sim'): void {
 }
 
 shell.onPortChange = (id) => {
+  ownerChoseNoOutput = id === 'sim';
+  remember(OUT_KEY, midi.ports().outputs.find((p) => p.id === id)?.name ?? null);
   selectPort(id);
   refreshSave();
 };
-shell.onInputChange = selectInput;
+shell.onInputChange = (id) => {
+  remember(IN_KEY, midi.ports().inputs.find((p) => p.id === id)?.name ?? null);
+  selectInput(id);
+};
 
 function syncInputs(inputs: PortInfo[]): void {
   const stillThere = selectedInputId !== null && inputs.some((p) => p.id === selectedInputId);
-  if (!stillThere) selectInput(pickPort(inputs)?.id ?? null);
+  if (!stillThere) selectInput(pickInput(inputs)?.id ?? null);
   shell.setInputs(inputs, selectedInputId);
 }
 
@@ -340,19 +353,22 @@ midi.on((ev) => {
         syncInputs(ev.inputs);
         break;
       }
-      const pick = pickPort(ev.outputs);
+      const pick = pickOutput(ev.outputs);
       shell.setPorts(portsWithSim(ev.outputs), pick ? pick.id : 'sim');
       if (pick) selectPort(pick.id);
-      else store.setConnection({ kind: 'no-port' });
+      // Only network sessions or virtual buses: the owner picks one, if any.
+      else store.setConnection(ev.outputs.length === 0 ? { kind: 'no-port' } : { kind: 'simulator' });
       syncInputs(ev.inputs);
       break;
     }
     case 'ports-changed': {
       const ports = ev.outputs;
       syncInputs(ev.inputs);
-      // There was no port at all (dialog open or dismissed): take the first one offered. Sends nothing.
-      if (store.state.connection.kind === 'no-port' && ports.length > 0) {
-        const pick = pickPort(ports)!;
+      // No output in use (none was plugged in, or only network sessions): take a
+      // port plugged in since, unless the owner chose "No output". Sends nothing.
+      const auto = !simulating && selectedPortId === 'sim' && !ownerChoseNoOutput;
+      const pick = auto ? pickOutput(ports) : undefined;
+      if (pick) {
         shell.setPorts(portsWithSim(ports), pick.id);
         selectPort(pick.id);
         if (overlay.kind === 'no-port') overlay.close();
@@ -369,6 +385,10 @@ midi.on((ev) => {
         selectedPortId = 'sim';
         showMode(null);
         store.setConnection(ports.length === 0 ? { kind: 'no-port' } : { kind: 'simulator' });
+      } else if (store.state.connection.kind === 'no-port' && ports.length > 0) {
+        // Only network sessions or virtual buses appeared: there are ports to choose from.
+        store.setConnection({ kind: 'simulator' });
+        if (overlay.kind === 'no-port') overlay.close();
       }
       break;
     }
