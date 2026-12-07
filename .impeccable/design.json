@@ -1,91 +1,240 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T01:22:54+00:00",
+  "generatedAt": "2026-12-07T10:59:45+00:00",
   "title": "Design System: LetItSpin",
   "extensions": {
     "colorMeta": {
       "ground": {
         "role": "neutral",
-        "displayName": "Black Ground",
-        "canonical": "oklch(0.17 0 0)"
+        "displayName": "Blue-black Ground",
+        "canonical": "oklch(0.135 0.002 286.1)",
+        "purpose": "The work area, keys and dialogs; almost black, a faint cool tint.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242425",
+          "#3f3f41",
+          "#5d5d5f",
+          "#7d7d7e",
+          "#9e9e9f",
+          "#c4c4c5",
+          "#eeeeef"
+        ]
       },
       "surface": {
         "role": "neutral",
-        "displayName": "Bar Grey",
-        "canonical": "oklch(0.265 0 0)"
+        "displayName": "Bar Blue-black",
+        "canonical": "oklch(0.245 0.010 276.7)",
+        "purpose": "The top bar, the open guide switch, the fader track.",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#232429",
+          "#3e3f45",
+          "#5c5d62",
+          "#7c7d82",
+          "#9d9ea3",
+          "#c3c4c8",
+          "#edeef2"
+        ]
       },
       "surface-soft": {
         "role": "neutral",
-        "displayName": "Guide Grey",
-        "canonical": "oklch(0.225 0 0)"
+        "displayName": "Guide Blue-black",
+        "canonical": "oklch(0.219 0.004 286.1)",
+        "purpose": "The guide panel, the focused row, soft section rules.",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#242426",
+          "#3f3f41",
+          "#5d5d5f",
+          "#7d7d7f",
+          "#9e9ea0",
+          "#c4c4c6",
+          "#eeeef0"
+        ]
       },
       "surface-press": {
         "role": "neutral",
-        "displayName": "Pressed Grey",
-        "canonical": "oklch(0.38 0 0)"
+        "displayName": "Pressed Blue-black",
+        "canonical": "oklch(0.381 0.007 286.1)",
+        "purpose": "A key or switch while pressed.",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#242427",
+          "#3f3f43",
+          "#5d5d61",
+          "#7d7d81",
+          "#9e9ea2",
+          "#c4c4c7",
+          "#eeeef1"
+        ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "White Ink",
-        "canonical": "oklch(0.97 0 0)"
+        "canonical": "oklch(0.970 0 0)",
+        "purpose": "Text, the primary button, the chosen enum key, the dump-received popover.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
       },
       "ink-soft": {
         "role": "neutral",
         "displayName": "Grey Ink",
-        "canonical": "oklch(0.755 0 0)"
-      },
-      "rule-strong": {
-        "role": "neutral",
-        "displayName": "Graph Line",
-        "canonical": "oklch(0.37 0 0)"
-      },
-      "control": {
-        "role": "neutral",
-        "displayName": "Control Outline",
-        "canonical": "oklch(0.56 0 0)"
+        "canonical": "oklch(0.754 0 0)",
+        "purpose": "Secondary text, the status sentence, unchosen options.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
       },
       "ink-dim": {
         "role": "neutral",
         "displayName": "Inactive Ink",
-        "canonical": "oklch(0.66 0 0)"
+        "canonical": "oklch(0.660 0 0)",
+        "purpose": "Inactive preset names, credits.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
       },
-      "fast-text": {
-        "role": "secondary",
-        "displayName": "Fast Red, Thin Text",
-        "canonical": "oklch(0.735 0.165 25)"
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Graph Line",
+        "canonical": "oklch(0.319 0.007 286.0)",
+        "purpose": "Staff lines of the score only.",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#242427",
+          "#3f3f43",
+          "#5d5d61",
+          "#7d7d81",
+          "#9e9ea2",
+          "#c4c4c7",
+          "#eeeef1"
+        ]
       },
-      "warn": {
-        "role": "tertiary",
-        "displayName": "Connection Amber",
-        "canonical": "oklch(0.8 0.145 72)"
+      "control": {
+        "role": "neutral",
+        "displayName": "Control Outline",
+        "canonical": "oklch(0.559 0 0)",
+        "purpose": "Outlines of controls (4:1).",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
       },
       "slow": {
         "role": "primary",
         "displayName": "Slow Green",
-        "canonical": "oklch(0.8 0.21 147)"
+        "canonical": "oklch(0.800 0.210 147.1)",
+        "purpose": "Everything that belongs to Slow: slow speed, fall time, the Slow LED.",
+        "tonalRamp": [
+          "#001500",
+          "#003300",
+          "#005300",
+          "#007513",
+          "#009831",
+          "#23bd4d",
+          "#4fe66e",
+          "#8dffa0"
+        ]
       },
       "fast": {
         "role": "secondary",
         "displayName": "Fast Red",
-        "canonical": "oklch(0.65 0.235 27)"
+        "canonical": "oklch(0.650 0.236 27.0)",
+        "purpose": "Everything that belongs to Fast: fast speed, rise time, the Fast LED.",
+        "tonalRamp": [
+          "#370000",
+          "#610000",
+          "#8b0000",
+          "#b70000",
+          "#e51f24",
+          "#ff4f48",
+          "#ff8375",
+          "#ffb6a6"
+        ]
+      },
+      "fast-text": {
+        "role": "secondary",
+        "displayName": "Fast Red, Thin Figures",
+        "canonical": "oklch(0.733 0.164 24.9)",
+        "purpose": "Geist Mono 200 figures in red, lighter so they read on dark.",
+        "tonalRamp": [
+          "#2a0000",
+          "#4e0002",
+          "#751719",
+          "#9d3533",
+          "#c7534e",
+          "#f2716a",
+          "#ff9990",
+          "#ffc8be"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "Connection Amber",
+        "canonical": "oklch(0.801 0.145 72.0)",
+        "purpose": "The square marker of the connection only.",
+        "tonalRamp": [
+          "#1f0000",
+          "#3f1700",
+          "#613300",
+          "#855000",
+          "#ab6f00",
+          "#d28f29",
+          "#fdb34d",
+          "#ffe086"
+        ]
+      },
+      "backdrop": {
+        "role": "neutral",
+        "displayName": "Dialog Backdrop",
+        "canonical": "rgb(0 0 0 / 0.65)",
+        "purpose": "Behind the startup and wiring dialogs."
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Guide, waiting and dialog headings."
+        "purpose": "Waiting screen, dialogs and the dump-received popover headings."
       },
       "brand": {
         "displayName": "Brand",
-        "purpose": "App name."
+        "purpose": "The name LetItSpin in the bar."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Column and group headings, tabs."
+        "purpose": "View tabs, column and group titles."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Prose, labels, buttons."
+        "purpose": "Prose, labels, buttons (Body small 13px: the status sentence, the brand line)."
       },
       "readout": {
         "displayName": "Readout",
@@ -93,11 +242,11 @@
       },
       "value": {
         "displayName": "Value",
-        "purpose": "Setting values."
+        "purpose": "Setting values next to the faders."
       },
       "key": {
         "displayName": "Key",
-        "purpose": "Enum keys, selects, score times, guide figures."
+        "purpose": "Selects, score times, guide figures (enum and preset labels are Bebas Neue 16, capitals)."
       },
       "scale": {
         "displayName": "Scale",
@@ -106,9 +255,14 @@
     },
     "shadows": [
       {
-        "name": "led-glow",
-        "value": "0 0 4px led color",
-        "purpose": "Lit half-moon LED."
+        "name": "fader-cap",
+        "value": "drop-shadow(0 6.25px 8.75px rgb(0 0 0 / 0.55))",
+        "purpose": "Lifts the fader cap off its line (--fader-cap-shadow)."
+      },
+      {
+        "name": "notice",
+        "value": "0 12px 32px rgb(0 0 0 / 0.55)",
+        "purpose": "The dump-received popover, the one raised surface (--notice-shadow, ADR 0011)."
       }
     ],
     "motion": [
@@ -120,36 +274,44 @@
       {
         "name": "rotor",
         "value": "rotation at the calculated rpm",
-        "purpose": "Off under prefers-reduced-motion."
+        "purpose": "Stops under prefers-reduced-motion; the figures still update."
       },
       {
         "name": "half-moon lever",
-        "value": "0.18s ease-out on d, cx, rx",
-        "purpose": "Shows the mode sent or reported."
+        "value": "13-frame render sequence at 12 fps",
+        "purpose": "Walks the lever to the mode sent or reported; a drag shows the frame under the pointer."
       },
       {
         "name": "guide panel",
         "value": "400ms cubic-bezier(0.5, 0, 0.3, 1)",
-        "purpose": "Slides in and out on its button; instant under prefers-reduced-motion."
+        "purpose": "Slides on its button; text fades in 200 ms after 300 ms, fades out 150 ms first when closing."
+      },
+      {
+        "name": "state change",
+        "value": "150ms ease-out",
+        "purpose": "Color and background of keys, links and buttons."
       }
     ],
     "breakpoints": [
       {
+        "name": "frame-max",
+        "value": "1920px",
+        "purpose": "Widest the app grows; beyond it the frame stays centered and the footer keeps its full-width ground."
+      },
+      {
         "name": "keys",
-        "value": "1300px"
+        "value": "1300px",
+        "purpose": "Tighter key padding in the tone settings."
       },
       {
         "name": "single-column-groups",
-        "value": "1260px"
+        "value": "1260px",
+        "purpose": "System groups take one column, the status sentence its own row, the brand line drops."
       },
       {
         "name": "minimum",
-        "value": "1100px"
-      },
-      {
-        "name": "frame-max",
-        "value": "1920px",
-        "purpose": "Widest the app grows; beyond it the frame stays centered, bar and console backgrounds stay full width."
+        "value": "1100px",
+        "purpose": "Below it, or on touch-only devices, a full-screen notice."
       }
     ]
   },
@@ -158,87 +320,113 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Save to memory; disabled until a dump has been read.",
+      "description": "Save to memory: solid ink, the only solid white control. Disabled: outline in ink-soft, no opacity.",
       "html": "<button class=\"ds-btn\">Save to memory</button> <button class=\"ds-btn\" disabled>Save to memory</button>",
-      "css": ".ds-btn{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:15px;font-weight:500;height:38px;padding:0 18px;border:1px solid var(--ink, oklch(0.97 0 0));border-radius:6px;background:var(--ink, oklch(0.97 0 0));color:var(--ground, oklch(0.17 0 0))}.ds-btn:hover:not(:disabled){background:var(--ink-soft, oklch(0.755 0 0))}.ds-btn:disabled{background:transparent;color:var(--ink-soft, oklch(0.755 0 0));border-color:var(--ink-soft, oklch(0.755 0 0))}"
+      "css": ".ds-btn{font:500 16px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;height:38px;padding:0 18px;border:1px solid var(--ink, #f5f5f5);border-radius:6px;background:var(--ink, #f5f5f5);color:var(--ground, #080809);cursor:pointer;transition:background-color .15s ease-out}.ds-btn:hover:not(:disabled){background:var(--ink-soft, #afafaf)}.ds-btn:focus-visible{outline:2px solid var(--ink, #f5f5f5);outline-offset:2px}.ds-btn:disabled{background:transparent;color:var(--ink-soft, #afafaf);border-color:var(--ink-soft, #afafaf);cursor:not-allowed}"
     },
     {
-      "name": "Lamp Keys",
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions (connection, Show the wiring, Save dump): ink outline on ground.",
+      "html": "<button class=\"ds-btn-o\"><span class=\"ds-led\"></span>MIDISPORT 2x2 Anniv A, channel 1</button> <button class=\"ds-btn-o\"><span class=\"ds-led ds-warn\"></span>No output</button>",
+      "css": ".ds-btn-o{display:inline-flex;align-items:center;gap:10px;font:500 16px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;height:38px;padding:0 18px;border:1px solid var(--ink, #f5f5f5);border-radius:6px;background:var(--ground, #080809);color:var(--ink, #f5f5f5);cursor:pointer}.ds-btn-o:hover{background:var(--surface-soft, #1a1a1c)}.ds-btn-o:focus-visible{outline:2px solid var(--ink, #f5f5f5);outline-offset:2px}.ds-led{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink, #f5f5f5);background:var(--ink, #f5f5f5);box-sizing:border-box}.ds-led.ds-warn{border-radius:1px;background:var(--warn, #f7ad44);border-color:var(--warn, #f7ad44)}"
+    },
+    {
+      "name": "Preset Lamp Keys",
       "kind": "button",
       "refersTo": "lamp-key",
-      "description": "Preset switch in the bar.",
-      "html": "<div class=\"ds-lamps\"><button aria-pressed=\"true\"><i></i>PRESET 1</button><button><i></i>PRESET 2</button></div>",
-      "css": ".ds-lamps{display:flex;gap:8px;background:var(--surface, oklch(0.265 0 0));padding:4px}.ds-lamps button{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--ink-dim, oklch(0.66 0 0));font:500 15px 'Plus Jakarta Sans',system-ui,sans-serif}.ds-lamps i{width:10px;height:10px;border-radius:50%;background:oklch(0.46 0 0)}.ds-lamps [aria-pressed=true],.ds-lamps button:hover{color:var(--ink, oklch(0.97 0 0))}.ds-lamps [aria-pressed=true]{background:var(--ground, oklch(0.17 0 0))}.ds-lamps [aria-pressed=true] i{background:var(--ink, oklch(0.97 0 0))}"
+      "description": "Preset switch in the bar: no outline, a point that lights ink and a name in Bebas Neue; the active key sits on ground.",
+      "html": "<div class=\"ds-lamps\"><button aria-pressed=\"false\"><i></i>PRESET 1</button><button aria-pressed=\"true\"><i></i>PRESET 2</button></div>",
+      "css": ".ds-lamps{display:flex;gap:8px;background:var(--surface, #1f2025);padding:12px}.ds-lamps button{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--ink-dim, #929292);font:400 16px 'Bebas Neue', 'Instrument Sans', sans-serif;letter-spacing:.03em;cursor:pointer;transition:color .15s ease-out,background-color .15s ease-out}.ds-lamps i{width:10px;height:10px;border-radius:50%;background:color-mix(in oklab,var(--ink, #f5f5f5) 28%,var(--surface, #1f2025))}.ds-lamps button:hover,.ds-lamps [aria-pressed=true]{color:var(--ink, #f5f5f5)}.ds-lamps [aria-pressed=true]{background:var(--ground, #080809)}.ds-lamps [aria-pressed=true] i{background:var(--ink, #f5f5f5)}.ds-lamps button:focus-visible{outline:2px solid var(--ink, #f5f5f5);outline-offset:2px}"
     },
     {
       "name": "Fine-line Fader",
       "kind": "input",
       "refersTo": "fader",
-      "description": "Native range input: 2px line and upright stroke in the mode color.",
-      "html": "<input class=\"ds-fader\" type=\"range\" min=\"0\" max=\"39\" value=\"14\" aria-label=\"Horn rise time\">",
-      "css": ".ds-fader{appearance:none;width:240px;height:30px;background:transparent}.ds-fader::-webkit-slider-runnable-track{height:2px;background:var(--control, oklch(0.56 0 0))}.ds-fader::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:22px;margin-top:-10px;background:linear-gradient(var(--fast, oklch(0.65 0.235 27)) 0 0) center/2px 100% no-repeat}"
+      "description": "Native range: a 2px line filled in the mode color up to a small dark cap with a pointer in the mode color.",
+      "html": "<input class=\"ds-fader\" type=\"range\" min=\"0\" max=\"39\" value=\"14\" aria-label=\"Horn rise time\" style=\"--fill:.36\">",
+      "css": ".ds-fader{appearance:none;-webkit-appearance:none;width:240px;height:30px;background:transparent;cursor:pointer;--voice:var(--fast, #ff3534)}.ds-fader::-webkit-slider-runnable-track{height:2px;border-radius:1px;background:linear-gradient(to right,var(--voice) calc(var(--fill)*100%),var(--surface, #1f2025) calc(var(--fill)*100%))}.ds-fader::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:20px;margin-top:-7px;border-radius:2px 2px 7px 7px;background:linear-gradient(var(--voice) 0 0) 50% 8px/2px 9px no-repeat,linear-gradient(#202020,#4b4b4b);filter:drop-shadow(0 6.25px 8.75px rgb(0 0 0 / .55))}.ds-fader:hover::-webkit-slider-thumb{background:linear-gradient(var(--voice) 0 0) 50% 8px/3px 9px no-repeat,linear-gradient(#202020,#4b4b4b)}.ds-fader:focus-visible{outline:2px solid var(--ink, #f5f5f5);outline-offset:2px;border-radius:6px}"
     },
     {
       "name": "Enum Keys",
-      "kind": "button",
-      "refersTo": "enum",
-      "description": "Options of a tone or system setting; contents in Geist Mono 200.",
-      "html": "<div class=\"ds-enum\"><button aria-pressed=\"true\">0.7 kHz</button><button>0.8 kHz</button><button>1.0 kHz</button></div>",
-      "css": ".ds-enum{display:inline-flex;border:1px solid var(--control, oklch(0.56 0 0));border-radius:6px;overflow:hidden}.ds-enum button{font:200 15px 'Geist Mono',ui-monospace,monospace;height:36px;padding:0 12px;border:0;background:var(--ground, oklch(0.17 0 0));color:var(--ink-soft, oklch(0.755 0 0))}.ds-enum button+button{border-left:1px solid var(--control, oklch(0.56 0 0))}.ds-enum [aria-pressed=true]{background:var(--surface-press, oklch(0.38 0 0));color:var(--ink, oklch(0.97 0 0))}"
+      "kind": "chip",
+      "refersTo": "enum-key",
+      "description": "Options of a tone or system setting: an outlined pill, labels in Bebas Neue; the chosen one is a white pill like the primary button.",
+      "html": "<div class=\"ds-enum\"><button aria-pressed=\"false\">0.7 kHz</button><button aria-pressed=\"true\">0.8 kHz</button><button aria-pressed=\"false\">1.0 kHz</button></div>",
+      "css": ".ds-enum{display:inline-flex;align-items:center;padding:4px;border-radius:999px;outline:2px solid var(--control, #747474);outline-offset:-1px}.ds-enum button{height:23px;padding:0 12px;border:0;border-radius:999px;background:none;font:400 16px 'Bebas Neue', 'Instrument Sans', sans-serif;color:var(--ink-soft, #afafaf);cursor:pointer}.ds-enum button:hover:not([aria-pressed=true]){color:var(--ink, #f5f5f5)}.ds-enum [aria-pressed=true]{background:radial-gradient(19% 50% at 50% 50%,#d4d4d4,var(--ink, #f5f5f5));color:var(--ground, #080809)}.ds-enum button:focus-visible{outline:2px solid var(--ink, #f5f5f5);outline-offset:-2px}"
+    },
+    {
+      "name": "View Tabs and Status",
+      "kind": "nav",
+      "refersTo": "tabs",
+      "description": "Sound, System and MIDI console tabs (18px semibold, ink underline), then the status sentence in Body small.",
+      "html": "<div class=\"ds-head\"><nav class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Sound</button><button role=\"tab\" aria-selected=\"false\">System</button><button role=\"tab\" aria-selected=\"false\">MIDI console</button></nav><p class=\"ds-status\">Read from the Leslie at 10:51.</p></div>",
+      "css": ".ds-head{display:flex;align-items:baseline;gap:28px}.ds-tabs{display:flex;gap:24px}.ds-tabs button{height:38px;padding:3px 0 0;border:0;border-bottom:3px solid transparent;background:none;font:600 18px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;color:var(--ink-soft, #afafaf);cursor:pointer}.ds-tabs button:hover,.ds-tabs [aria-selected=true]{color:var(--ink, #f5f5f5)}.ds-tabs [aria-selected=true]{border-color:var(--ink, #f5f5f5)}.ds-tabs button:focus-visible{outline:2px solid var(--ink, #f5f5f5);outline-offset:2px}.ds-status{margin:0;max-width:256px;font:400 13px/1.4 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;color:var(--ink-soft, #afafaf)}"
     },
     {
       "name": "Guide Switch",
       "kind": "button",
       "refersTo": "guide-toggle",
-      "description": "Shows and hides the guide panel, on the line of the tabs.",
-      "html": "<button class=\"ds-guide\" aria-expanded=\"true\"><svg width=\"18\" height=\"16\" viewBox=\"0 0 18 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\".75\" y=\".75\" width=\"16.5\" height=\"14.5\" rx=\"2\"/><path d=\"M11.75 1v14M5 5.25 7.75 8 5 10.75\"/></svg>Guide</button>",
-      "css": ".ds-guide{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:0;border-radius:6px;font:500 15px 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--surface-soft, oklch(0.225 0 0));color:var(--ink-soft, oklch(0.755 0 0))}.ds-guide[aria-expanded=true],.ds-guide:hover{background:var(--surface, oklch(0.265 0 0));color:var(--ink, oklch(0.97 0 0))}"
+      "description": "Shows and hides the guide from the top of the panel itself; lit on surface while open.",
+      "html": "<button class=\"ds-guide\" aria-expanded=\"true\"><svg width=\"18\" height=\"16\" viewBox=\"0 0 18 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><rect x=\".75\" y=\".75\" width=\"16.5\" height=\"14.5\" rx=\"2\"/><path d=\"M11.75 1v14M5 5.25 7.75 8 5 10.75\"/></svg>Guide</button>",
+      "css": ".ds-guide{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:0;border-radius:6px;font:500 16px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;background:var(--surface-soft, #1a1a1c);color:var(--ink-soft, #afafaf);cursor:pointer;transition:color .15s ease-out,background-color .15s ease-out}.ds-guide[aria-expanded=true],.ds-guide:hover{background:var(--surface, #1f2025);color:var(--ink, #f5f5f5)}.ds-guide[aria-expanded=true]:hover,.ds-guide:active{background:var(--surface-press, #424246)}.ds-guide:focus-visible{outline:2px solid var(--ink, #f5f5f5);outline-offset:2px}"
     },
     {
-      "name": "Half-moon Keys",
-      "kind": "button",
-      "refersTo": "halfmoon",
-      "description": "Keys of the half-moon rotor switch; the lever is drawn in SVG (src/ui/halfmoon.ts).",
-      "html": "<div class=\"ds-hm\"><button aria-pressed=\"true\">SLOW <i></i></button><button>BRAKE</button><button>FAST <i></i></button></div>",
-      "css": ".ds-hm{display:flex;gap:24px;background:var(--surface, oklch(0.265 0 0));padding:12px}.ds-hm button{display:flex;align-items:center;gap:6px;height:24px;padding:0 7px;border:0;border-radius:6px;background:none;color:var(--ink-dim, oklch(0.66 0 0));font:500 13px 'Plus Jakarta Sans',system-ui,sans-serif}.ds-hm i{width:8px;height:8px;border-radius:50%;background:oklch(0.37 0.066 27)}.ds-hm [aria-pressed=true]{background:var(--ground, oklch(0.17 0 0));color:var(--ink, oklch(0.97 0 0))}.ds-hm [aria-pressed=true] i{background:var(--slow, oklch(0.8 0.21 147));box-shadow:0 0 4px var(--slow, oklch(0.8 0.21 147))}"
+      "name": "Dump Received",
+      "kind": "custom",
+      "refersTo": "dump-notice",
+      "description": "The one white popover: centered, shown when a dump from the Leslie is loaded, gone after 5 s, on a click or on Escape.",
+      "html": "<div class=\"ds-notice\" role=\"status\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 22 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"10.25\"/><path d=\"M6.5 11.25l3 3 6-6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><div><p class=\"ds-notice-t\">Settings received from the Leslie</p><p class=\"ds-notice-d\">Preset 2 · matches its memory.</p></div></div>",
+      "css": ".ds-notice{display:inline-flex;align-items:center;gap:12px;max-width:480px;padding:20px 24px;border-radius:12px;background:var(--ink, #f5f5f5);color:var(--ground, #080809);box-shadow:0 12px 32px rgb(0 0 0 / .55);font:400 16px/1.4 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;cursor:pointer}.ds-notice p{margin:0}.ds-notice-t{font-size:24px;font-weight:600;line-height:1.2}.ds-notice-d{margin-top:4px}"
+    },
+    {
+      "name": "Connection Popover",
+      "kind": "card",
+      "refersTo": "connection-panel",
+      "description": "Opens above the connection button: ports, channel and the dump line, on ground with an ink outline.",
+      "html": "<div class=\"ds-pop\"><label class=\"ds-field\">MIDI input (from the Leslie MIDI OUT)<select><option>MIDISPORT 2x2 Anniv A</option><option>Réseau DM12</option></select></label><p class=\"ds-note\">Dump received: 1 packet(s), checksum OK (ascii)</p></div>",
+      "css": ".ds-pop{width:360px;padding:20px;border:1px solid var(--ink, #f5f5f5);border-radius:6px;background:var(--ground, #080809);color:var(--ink, #f5f5f5);font:400 16px/1.4 'Instrument Sans', ui-sans-serif, system-ui, sans-serif}.ds-field{display:grid;gap:6px;font-weight:500}.ds-field select{height:36px;padding:0 10px;border:1px solid var(--control, #747474);border-radius:6px;background:var(--ground, #080809);color:var(--ink, #f5f5f5);font:200 16px 'Geist Mono', ui-monospace, monospace}.ds-field select:hover{border-color:var(--ink, #f5f5f5)}.ds-field select:focus-visible{outline:2px solid var(--ink, #f5f5f5);outline-offset:2px}.ds-note{margin:14px 0 0;color:var(--ink-soft, #afafaf)}"
     }
   ],
   "narrative": {
     "northStar": "The half-moon in the dark",
-    "overview": "A dark, strictly neutral panel where color means only slow or fast; fine-line faders, a half-moon switch and one graph with both rotors on the same clock.",
+    "overview": "A dark blue-black panel where color means only one thing: slow or fast. Blue-black, white and grey for everything else, fine-line faders for the hand, one graph that shows both rotors on the same clock. Layout and controls stay standard.",
     "keyCharacteristics": [
       "Both rotors on one clock",
-      "Green is Slow, red is Fast, ink is Brake",
-      "Zero-chroma neutrals",
-      "One bar, no toolbar strips"
+      "Green is Slow, red is Fast, ink is Brake and everything else",
+      "Near-neutral darks with a faint cool tint",
+      "Three faces, one job each: Instrument Sans for words, Geist Mono 200 for figures, Bebas Neue for key labels",
+      "Flat surfaces; the fader cap and the dump-received popover are the only shadows"
     ],
     "rules": [
       {
-        "name": "The Mode Rule",
-        "body": "Green is Slow, red is Fast, Brake and everything else use ink; rotors are told apart by place and name.",
+        "name": "The Blue-black Rule",
+        "body": "The darks are near-neutral with a faint cool tint; ground is almost black. Text, control and backdrop stay neutral.",
         "section": "colors"
       },
       {
-        "name": "The Neutral Rule",
-        "body": "Every ground, surface, text and outline has zero chroma.",
+        "name": "The Mode Rule",
+        "body": "Green is Slow, red is Fast, Brake and everything else are ink. Horn and low rotor are told apart by place and name, never by color.",
         "section": "colors"
       },
       {
         "name": "The LED Rule",
-        "body": "Slow green and fast red light the half-moon only; preset lights are ink.",
+        "body": "Slow and fast also light the half-moon LEDs; position and names always say it too. Preset lights are ink.",
         "section": "colors"
       }
     ],
     "dos": [
-      "Show real units first; raw data lives in the guide.",
-      "Say what is calculated and what was read from the machine.",
-      "Keep every setting reachable through a standard control."
+      "Do keep green for Slow and red for Fast everywhere, and nothing else in color.",
+      "Do show real units first; raw data lives in the guide.",
+      "Do say what is calculated and what was read from the machine.",
+      "Do keep every setting reachable through a standard control."
     ],
     "donts": [
-      "No tinted neutrals, no wood, tolex or metal texture.",
-      "No extra toolbar strip.",
-      "No raw colors in components.",
-      "No CDN fonts or assets."
+      "Don't tint the darks any other way than the blue-black, or add wood, tolex or metal texture to the interface (the half-moon render is the one exception); every mark on the score is data.",
+      "Don't add a toolbar strip; a state is one sentence above the score or a line in the popover.",
+      "Don't use raw colors, sizes or radii in components; tokens only (component tier first).",
+      "Don't load fonts or assets from a CDN."
     ]
   }
 }
