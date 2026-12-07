@@ -119,3 +119,18 @@ describe('power cycle', () => {
     expect(block(after, 60)).toEqual(block(after, 80));
   });
 });
+
+describe('rotor mode is not in the dump (2026-12-07)', () => {
+  // DUMP OUT taken in Slow, Fast (from Slow), Brake and Fast (from Brake), nothing else changed.
+  const modes = ['slow', 'fast-fromslow', 'brake', 'fast-frombrake'];
+  const dumps = modes.map((m) => parseDumpPacket(new Uint8Array(readFileSync(
+    new URL(`../../fixtures/2026-12-07-leslie-dump-mode-${m}.syx`, import.meta.url))))!);
+
+  it('all four are valid dumps', () => {
+    for (const p of dumps) expect(p.checksum).toBe('ascii');
+  });
+
+  it('are identical byte for byte: no byte holds Slow, Fast or Brake', () => {
+    for (const p of dumps.slice(1)) expect([...p.raw]).toEqual([...dumps[0]!.raw]);
+  });
+});

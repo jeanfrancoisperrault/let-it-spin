@@ -10,6 +10,17 @@ describe('NrpnParser', () => {
     expect(p.feed(Uint8Array.of(0xb0, 0x06, 0x01))).toEqual({ channel: 0, param: 0x18, value: 1 });
   });
 
+  it('reads every footswitch press of 2026-12-07 as its Leslie Mode', () => {
+    // Slow→Fast (Slow/Fast), Fast→Slow (Slow/Fast), Slow→Brake (Brake), Brake→Fast and Fast→Brake (Slow/Fast).
+    const p = new NrpnParser();
+    const modes = [1, 0, 2, 1, 2].map((v) => {
+      p.feed(Uint8Array.of(0xb0, 0x63, 0x18));
+      p.feed(Uint8Array.of(0xb0, 0x62, 0x7f));
+      return p.feed(Uint8Array.of(0xb0, 0x06, v))?.value;
+    });
+    expect(modes).toEqual([1, 0, 2, 1, 2]); // 0 Slow, 1 Fast, 2 Brake
+  });
+
   it('ignores data entry after RPN null', () => {
     const p = new NrpnParser();
     p.feed(Uint8Array.of(0xb0, 0x63, 0x18));
