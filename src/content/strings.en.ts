@@ -199,6 +199,8 @@ export const STR = {
     label: 'Rotor',
     cmds: { slow: 'Slow', fast: 'Fast', brake: 'Brake' },
     note: 'Sends immediately to the Leslie.',
+    /** Over the bare switch once the dump is read: the dump does not hold the rotor mode. */
+    unknown: { title: 'Rotor mode unknown.', body: 'Press Slow, Fast or Brake to show it.' },
   },
   dump: {
     receiving: (n: number) => `Receiving dump… ${n} packet(s)`,

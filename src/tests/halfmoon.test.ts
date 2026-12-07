@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FRAME_COUNT, LeverDrag, frameAt, nearestMode, positionOf } from '../ui/halfmoon-model';
+import { FRAME_COUNT, LeverDrag, frameAt, nearestMode, positionOf, showsModeHint } from '../ui/halfmoon-model';
 
 describe('half-moon lever', () => {
   it('places slow left, brake center, fast right', () => {
@@ -60,5 +60,16 @@ describe('half-moon drag: nothing is sent before the release', () => {
     const d = new LeverDrag('brake', 0);
     d.move(5);
     expect(d.position).toBe(1);
+  });
+});
+
+describe('half-moon hint: mode not known yet', () => {
+  it('shows once the dump is loaded and no mode was sent or reported', () => {
+    expect(showsModeHint({ loaded: true, mode: null })).toBe(true);
+  });
+
+  it('hides while waiting for the dump, and once a mode is known', () => {
+    expect(showsModeHint({ loaded: false, mode: null })).toBe(false);
+    expect(showsModeHint({ loaded: true, mode: 'brake' })).toBe(false);
   });
 });

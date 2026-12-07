@@ -56,3 +56,12 @@ export class LeverDrag {
     return cmd === (this.#from ?? 'brake') ? null : cmd;
   }
 }
+
+/**
+ * The hint over the blank switch: the Leslie's settings are read but its rotor
+ * mode is not known (a dump does not hold it, docs/dump-map.md). It goes once
+ * a mode is sent, or reported by the Leslie (footswitch).
+ */
+export function showsModeHint(s: { loaded: boolean; mode: SpeedCommand | null }): boolean {
+  return s.loaded && s.mode === null;
+}

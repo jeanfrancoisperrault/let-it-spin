@@ -20,9 +20,11 @@ moving from Slow to Fast. The owner wanted that render in place of the flat Figm
    Dragging shows the frame under the pointer. With reduced motion the frame changes at once.
 3. Slow, Brake and Fast stay real buttons, laid transparent over the printed names and LEDs; their text is
    visually hidden and still read by assistive tech. The focus ring is the app's usual one.
-4. Mode unknown: the center frame lights the Brake LED, so a neutral image is shown instead: the center
-   frame with its Brake LED put out (composited from the rendered frames, `src/assets/halfmoon-neutral.png`;
-   owner's decision 2026-12-06, it replaces the grey switch).
+4. Mode unknown: the center frame lights the Brake LED, so another image is shown instead. Since 2026-12-07
+   (owner's decision) it is the bare switch, rendered from the same scene without lever, LEDs and names, slot and
+   LED holes filled (`src/assets/halfmoon-blank.png`); it replaces the center frame with its LED put out. It also
+   covers the wait for a connection. Once the dump is read and while the mode is unknown (the dump does not hold
+   it, `docs/dump-map.md`), a two-line hint on the plate says so and asks for Slow, Fast or Brake.
    No MIDI output: the keys are disabled. The image is never see-through (owner's request).
 5. 300px wide at every window size. The switch's top meets the top of the bar and hangs 84px below it.
 

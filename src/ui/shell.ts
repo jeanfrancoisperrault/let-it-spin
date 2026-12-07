@@ -9,6 +9,7 @@ import type { AppState, Store } from '../state/store';
 import { opensGuide } from './controls';
 import { el } from './dom';
 import { buildHalfMoon } from './halfmoon';
+import { showsModeHint } from './halfmoon-model';
 // Product avatar "Dizzy Rotor" (owner's Figma).
 import AVATAR from '../assets/product-avatar.svg?url';
 import type { PortInfo } from '../midi/webmidi';
@@ -115,6 +116,9 @@ export function buildShell(store: Store): Shell {
   p2.addEventListener('click', () => store.selectPreset(1));
 
   const halfMoon = buildHalfMoon();
+  /** Last mode sent or reported (null: unknown), for the hint over the switch. */
+  let rotorMode: SpeedCommand | null = null;
+  const paintHint = (): void => halfMoon.setHint(showsModeHint({ loaded: !store.locked, mode: rotorMode }));
   halfMoon.onSelect = (cmd) => shell.onSpeed?.(cmd);
   opensGuide(halfMoon.root, 'leslieMode', store);
 
@@ -187,6 +191,7 @@ export function buildShell(store: Store): Shell {
 
     update(state: AppState) {
       paintStatus(state);
+      paintHint();
       p1.disabled = p2.disabled = store.locked;
       p1.setAttribute('aria-pressed', String(!store.locked && state.editedPreset === 0));
       p2.setAttribute('aria-pressed', String(!store.locked && state.editedPreset === 1));
@@ -224,7 +229,9 @@ export function buildShell(store: Store): Shell {
     },
 
     setMode(cmd) {
+      rotorMode = cmd;
       halfMoon.setMode(cmd);
+      paintHint();
     },
 
     setSaveBlocked(reason) {

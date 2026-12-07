@@ -7,8 +7,9 @@ import { STR } from '../content/i18n';
 import type { SpeedCommand } from '../midi/speed';
 import { el } from './dom';
 import { FRAME_COUNT, FRAME_MS, LeverDrag, TRAVEL, frameAt, positionOf } from './halfmoon-model';
-// Mode unknown: lever in the middle, no lamp lit (the brake frame with its lamp put out).
-import NEUTRAL from '../assets/halfmoon-neutral.png?url';
+// Mode unknown (and while waiting for a connection): the bare switch, no lever,
+// lamps or names (rendered from the same scene, slot and lamp holes filled).
+import BLANK from '../assets/halfmoon-blank.png?url';
 
 // Rendered in Blender (design/half-moon.blend): lever from slow to fast.
 const FRAMES = Object.values(
@@ -18,8 +19,10 @@ if (FRAMES.length !== FRAME_COUNT) throw new Error(`half-moon: ${FRAMES.length} 
 
 export interface HalfMoon {
   root: HTMLElement;
-  /** Last mode sent or reported; null = unknown (lever in the middle, no lamp lit). */
+  /** Last mode sent or reported; null = unknown (the bare switch). */
   setMode(cmd: SpeedCommand | null): void;
+  /** Show the hint "mode unknown, press a mode" over the bare switch. */
+  setHint(on: boolean): void;
   /** Off when no MIDI output is connected: it still shows the mode, and does nothing. */
   setEnabled(on: boolean): void;
   onSelect: ((cmd: SpeedCommand) => void) | null;
@@ -50,14 +53,18 @@ export function buildHalfMoon(): HalfMoon {
     return img;
   };
   const images = FRAMES.map(frameImage);
-  const neutral = frameImage(NEUTRAL);
+  const blank = frameImage(BLANK);
+  const hint = el('p', { class: 'hm-hint' },
+    el('span', { class: 'hm-hint-title', text: STR.speed.unknown.title }), ' ',
+    el('span', { text: STR.speed.unknown.body }));
+  hint.hidden = true;
   const lever = el('div', { class: 'hm-lever', 'aria-hidden': 'true' });
   const root = el('div', { class: 'halfmoon', role: 'group', 'aria-label': STR.speed.label },
-    neutral, ...images, lever, ...keys);
+    blank, ...images, hint, lever, ...keys);
 
   // --- Frames: the lever walks through the rendered positions at 12 fps. ---
-  let visible: HTMLImageElement = neutral;
-  let shown = -1; // -1: the neutral image (mode unknown)
+  let visible: HTMLImageElement = blank;
+  let shown = -1; // -1: the bare switch (mode unknown)
   let raf = 0;
   const reveal = (img: HTMLImageElement): void => {
     if (img === visible) return;
@@ -65,7 +72,7 @@ export function buildHalfMoon(): HalfMoon {
     visible.classList.remove('is-shown');
     visible = img;
   };
-  neutral.classList.add('is-shown');
+  blank.classList.add('is-shown');
   const show = (frame: number): void => {
     shown = frame;
     reveal(images[frame]!);
@@ -74,7 +81,7 @@ export function buildHalfMoon(): HalfMoon {
     if (raf) window.cancelAnimationFrame(raf);
     raf = 0;
   };
-  /** Go to a frame: at once while dragging, from the neutral image or with
+  /** Go to a frame: at once while dragging, from the bare switch or with
       reduced motion; else one frame per 1/48 s (four times the render's 12 fps,
       owner's choice), timed on the clock. */
   const goTo = (frame: number, now: boolean): void => {
@@ -96,7 +103,7 @@ export function buildHalfMoon(): HalfMoon {
     if (mode !== null) { goTo(frameAt(positionOf(mode)), false); return; }
     stop();
     shown = -1; // the next mode shows at once
-    reveal(neutral);
+    reveal(blank);
   }
 
   // --- Drag: the command goes out on release only (halfmoon-model). ---
@@ -141,6 +148,9 @@ export function buildHalfMoon(): HalfMoon {
       mode = cmd;
       for (const b of keys) b.setAttribute('aria-pressed', String(b.dataset['cmd'] === cmd));
       if (!drag) rest();
+    },
+    setHint(on) {
+      hint.hidden = !on;
     },
     setEnabled(on) {
       if (!on) endDrag();
