@@ -153,8 +153,13 @@ bouton et mode relevée ce jour-là.
 
 **Footswitch avec un câble sain (relevé par le propriétaire le 2026-12-07, sur la machine)** : un bouton
 Slow/Fast bascule entre Slow et Fast ; un bouton Brake met en Brake ou l'en sort. En Brake, le bouton
-Slow/Fast passe en Fast, puis revient en Brake au second appui. Ce que la Leslie émet alors en MIDI
-(NRPN Leslie Mode ou rien) reste à relever dans la console MIDI.
+Slow/Fast passe en Fast, puis revient en Brake au second appui.
+
+**Chaque changement de mode est émis sur le MIDI OUT (confirmé le 2026-12-07, console de l'éditeur)** :
+`B0 63 18 / B0 62 7F / B0 06 vv`, canal de contrôle, Data Entry MSB seul, sans RPN null ; `vv` = 00 Slow,
+01 Fast, 02 Brake. Séquence relevée : Slow→Fast (bouton Slow/Fast) 01, Fast→Slow (Slow/Fast) 00,
+Slow→Brake (Brake) 02, Brake→Fast (Slow/Fast) 01, Fast→Brake (Slow/Fast) 02. L'éditeur ne connaît donc
+le mode qu'après un premier changement de mode sur la machine ou un envoi de sa part.
 
 ## Dump In : renvoyer un dump écrit la mémoire (confirmé)
 
