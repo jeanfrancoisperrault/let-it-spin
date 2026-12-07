@@ -64,6 +64,14 @@ export const STR = {
     unsaved: (n: number) => `${n} setting(s) of the active preset are not saved yet: press MEMORY on the Leslie to keep them. Later edits in the editor are not read back.`,
     allSaved: 'The active preset matches its memory. Later edits in the editor are not read back; take a new dump to refresh.',
   },
+  /** White popover shown when a dump is loaded. */
+  dumpNotice: {
+    title: 'Settings received from the Leslie',
+    preset: (n: number) => `Preset ${n}`,
+    saved: 'matches its memory.',
+    unsaved: (n: number) => `${n} setting${n === 1 ? '' : 's'} not in its memory.`,
+    close: 'Close',
+  },
   waiting: {
     title: 'Waiting for the Leslie',
     body: 'The editor shows nothing until it has read the Leslie’s real settings. Send them from the Leslie:',

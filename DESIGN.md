@@ -212,7 +212,8 @@ centered on `ground`; the footer keeps its full-width ground, its contents follo
 
 ## Elevation
 
-Flat surfaces, told apart by grey steps and 1px lines. The LED glow is the only exception.
+Flat surfaces, told apart by grey steps and 1px lines. The LED glow and the shadow of the dump-received
+popover are the only exceptions.
 
 ## Components
 
@@ -269,6 +270,12 @@ Flat surfaces, told apart by grey steps and 1px lines. The LED glow is the only 
 ### Startup dialog
 - Only when no MIDI port can be reached (unsupported browser, access refused, no port): a port's name does not tell what
   is wired to it. It closes when a port appears or a dump arrives. The waiting screen opens it again for the wiring.
+
+### Dump received
+- When a dump from the Leslie is loaded: a white popover (`ink`, `ground` text, radius `dialog`, soft drop
+  shadow) centered in the window, the only white surface of the interface (owner's decision, ADR 0011). A
+  check in a circle, "Settings received from the Leslie" in Display, then the preset and whether it matches
+  its memory. No motion; it leaves after 5 s (kept while hovered), on a click or on Escape, takes no focus.
 
 ### Mobile notice
 - On a touch-only device or below 1100 px: a full-screen notice on opaque `ground`, same dialog look, that hides the

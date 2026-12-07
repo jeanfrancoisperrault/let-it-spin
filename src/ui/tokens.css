@@ -185,6 +185,10 @@
   --dialog-bg: var(--ground);
   --dialog-border: var(--control);
   --dialog-diagram-bg: var(--surface-soft);
+  /* Dump received: the one white popover (owner's decision, ADR 0011). */
+  --notice-bg: var(--ink);
+  --notice-text: var(--ground);
+  --notice-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
 
   --status-error-bg: var(--ink);
   --status-error-text: var(--ground);
