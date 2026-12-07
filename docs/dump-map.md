@@ -7,6 +7,9 @@ Sources, capturées le 2026-11-23 (DUMP OUT, face avant) :
   (NRPN) de Horn Slow = 204 rpm et Horn Fast = 427 rpm, **sans MEMORY**. Capturé et enregistré par l'éditeur ;
 - `fixtures/2026-11-23-leslie-dump-preset1-after-memory.syx` : le même état, après appui sur **MEMORY** ;
 - `fixtures/2026-11-23-leslie-dump-preset1-after-power-cycle.syx` : après extinction puis rallumage.
+
+Capturées le 2026-12-07, preset 1, rien d'autre modifié : `fixtures/2026-12-07-leslie-dump-mode-*.syx`, prises en
+**Slow**, en **Fast depuis Slow**, en **Brake** et en **Fast depuis Brake**.
 Test : `src/tests/dump-fixture.test.ts`.
 
 ## Paquet
@@ -46,7 +49,10 @@ ASCII `HZ100SetUp` puis `HZ-100 V1.000` : nom interne HZ-100, firmware 1.000.
 | 38 | 0x16 | Slow/Fast Code | 82 | **CC#82** (valeur de l'erratum, pas 64) |
 | 39 | 0x17 | Preset FS Type | 0 | Unlatch ✓ |
 
-Leslie Mode (0x18) ne semble pas stocké : c'est un état d'exécution.
+**Leslie Mode (0x18) n'est pas dans le dump (confirmé le 2026-12-07)** : quatre dumps pris en Slow, Fast
+(depuis Slow), Brake et Fast (depuis Brake) sont identiques à l'octet près, octets inconnus 28–31 et 120–127
+compris. C'est un état d'exécution : l'éditeur ne peut pas lire le mode du rotor dans un dump, seulement
+l'apprendre par un NRPN Leslie Mode reçu, ou parce qu'il l'a envoyé.
 
 ### 40–119 : 4 blocs de 20 octets (structure probable)
 
@@ -143,7 +149,12 @@ Cause trouvée par le propriétaire le 2026-11-24 : un **faux contact dans son c
 dans l'éditeur. La piste d'une boucle MIDI (MidiSport en Merge) est abandonnée sans avoir été testée.
 
 Conséquence : le format du message reste valable (Leslie Mode en NRPN), mais pas la correspondance entre
-bouton et mode relevée ce jour-là. Elle reste à relever avec un câble sain.
+bouton et mode relevée ce jour-là.
+
+**Footswitch avec un câble sain (relevé par le propriétaire le 2026-12-07, sur la machine)** : un bouton
+Slow/Fast bascule entre Slow et Fast ; un bouton Brake met en Brake ou l'en sort. En Brake, le bouton
+Slow/Fast passe en Fast, puis revient en Brake au second appui. Ce que la Leslie émet alors en MIDI
+(NRPN Leslie Mode ou rien) reste à relever dans la console MIDI.
 
 ## Dump In : renvoyer un dump écrit la mémoire (confirmé)
 
